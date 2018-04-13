@@ -12,7 +12,7 @@ This wiki is the main source of documentation for **developers** and **contribut
 | About BISE             | Project & Community              | Setup Guide          | Technical Documentation                  |
 |----------------------------|---------------------------------|-------------------------------|---------------------------|
 | [[/images/help.png]] | [[/images/users.png]] | [[/images/tools.png]] | [[/images/database.png]] |
-| [About BISE](BISE-overview) | [Project & Community](BISE-project-and-community)       | [Setup Guide](Setting-up-BISE) | [Technical Documentation](BISE-technical-documentation)|
+| [About BISE](BISE-overview) | [Project & Community](BISE-project-and-community)       | [Setup Guide](Setting-up-BISE) | [Technical Documentation](BISE-development)|
 | Introducing BISE - what it does and why we created it | About the project, our community and how to contribute | A step-by-step guide to running BISE | Detailed technical documentation on BISE |
 
 ## Questions or need help?
