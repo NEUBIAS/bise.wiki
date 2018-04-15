@@ -14,7 +14,7 @@ Status: Draft
     * [Workflow 1: Installing new modules](#workflow-1-installing-new-modules)
     * [Workflow 2: Configuring a Module](#workflow-2-configuring-a-module)
     * [Workflow 3: Configuring in General](#workflow-3-configuring-in-general-workflow)
-    * [Workflow 4: pushing to Github and issueing a pull request](#workflow-4-pushing-to-github-and-issueing)
+    * [Workflow 4: pushing to Github and issueing a pull request](#workflow-4-pushing-to-github-and-issueing-a-pull-request)
 * [Development: Custom Modules](#development-custom-modules)
 * [Development: Custom Theme "Bise"](#development-custom-theme-bise)
 * [Administration](#administration)
