@@ -48,6 +48,12 @@ Follow the instruction below and install Lando.
 
 Lando manages docker containers and sets up the developing enivronment in your local machine. 
 
+#### Important: why do we use LANDO?
+
+We use LANDO for all people developing biii.eu have exactly the same server environment. LANDO is a utility software to manage Docker containers. Docker is a software that allows you to have an isolated system running in your machine (for example Linux in your MacOSX or Windows machine). As the setup of this isolated system (called "container") can be defined explicitly and shared via Docker, we share exactly same environment with other people. LANDO specifically manages setups for web apps such as Drupal, and you do not need to worry about more detailed setups required if it was only with Docker. 
+
+It's possible to Develop biii.eu without Lando, but this then needs more installations such as AMP stack, composer and drush installation, setting up the right PHP version and so on... so you better avoid such condiguration burden and just go straight to install LANDO. 
+
 ### Cloning
 
 First, go to
