@@ -3,21 +3,21 @@
 Date: 20180320 (updated 20180411)  
 Status: Draft
 
+## Table of Contents  
 
-- Outline of the development
-- Cloning the site
-- Updating the site
-- Composer commands
-- Development
-  - Policy	
-  - Workflow 1: Installing new modules  
-  - Workflow 2: Configuring a Module
-  - Workflow 3: Configuring in General
-  - Workflow 4: pushing to Github and issueing a pull request
-- Development: Custom Modules
-- Development: Custom Theme "Bise"
-- Administration
-
+* [Outline of the development](#outline-of-the-development)
+* [Cloning the site](#cloning-the-site)
+* [Updating the site](#update-the-site)
+* [Composer commands](#composer-commands)
+* [Development](#development)
+    * [Policy](#policy)	
+    * [Workflow 1: Installing new modules](#workflow-1-installing-new-modules)
+    * [Workflow 2: Configuring a Module](#workflow-2-configuring-a-module)
+    * [Workflow 3: Configuring in General](#workflow-3-configuring-in-general)
+    * [Workflow 4: pushing to Github and issueing a pull request](#workflow-4-pushing-to-github-and-issueing-a-pull-request)
+* [Development: Custom Modules](#development-custom-modules)
+* [Development: Custom Theme "Bise"](#development-custom-theme-bise)
+* [Administration](#administration)
  
 ## Outline of the development
 
