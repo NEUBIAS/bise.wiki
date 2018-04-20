@@ -1,4 +1,6 @@
 Purpose:
+BISE is a website and database, based on DRUPAL. This github hosts the code for the developement of this webtool.
+What is the purpose of BISE?
 
 Many tools for Bio Image Analysis are already available but information about these tools is non-uniform and often focuses on technicalities about the methods implemented rather than the problems the tools can actually solve. Since bio image analysts focus on applied problems, this information is often inadequate. To overcome this issue, the platform BISE developed by the Network of European Bio-image Analyst NEUBIAS  try to match the problem with the relevant tools.
 
