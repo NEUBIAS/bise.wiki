@@ -21,15 +21,43 @@ Status: Draft
  
 ## Outline of the development
 
-The main development hub is github repository. 
+The main development hub is a github repository. 
 
 <https://github.com/neubias/bise>
 
-When you develop, please fork the above repository to your own user account in Github. Then clone this forked repository to your local machine, and work on your development in `dev` branch.
+When you develop, please fork the above repository to your own user account in Github. Then clone this forked repository to your local machine, and work on your development in the `dev` branch.
 
 Changes should be committed and then pushed to your repo. To integrate your changes, please issue a pull request to the main repository at github.com/neubias/bise. There will be more detailed instruction in below. 
 
 ![](fig/BISE2developmentScheme_20180315b.png)
+
+The above figure is the scheme of development process. In the middle of the top row is the Github repository (NEUBIAS/bise). Forked repository is not shown in above, but from that forked repo in Github, clone the repository to your local machine ("Local" at the left). Changes are pushed to your own forked-repo in Github (<your username>/bise), and a pull request to the upstream (NEUBIAS/bise) is issued. Accepted changes will be later pulled from OVH server where the prodiction site is running (biii.eu). 
+
+For any development, please commit your changes in the `dev` branch and push to your origin and then issue a pull request to the upstream (NEUBIAS/bise). The status of `dev` branch is running in test.biii.eu. The production site (biii.eu) is always at the state of `master` branch. 
+
+There are 3 different types of development. 
+
+**Codes** 
+
+- adding / removing modules
+- adding custom module
+- editing the theme (twig codes)
+
+For these changes, please first do it in your local machine and test. If it works successfully, please commit changes in the `dev` branch and push it to Github. 
+
+**Configurations**
+
+- Adding / Removing / Editing blocks, fileds, views
+
+Please first try these changes in your local machine. These chages are initially stored only in the databse. Please first export those changes in your local machine using `druch config-export`. Then commit the changes in the `dev` branch and push to the Github. 
+
+**Contents**
+
+- Adding / Editing new entries (software, teacihng material, image data pages). 
+- Adding taxonomy terms
+
+For these changes, please do them directly in the production site using GUI, as we do not keep these contents as files, not being tracked by Git. Additions and edits of contents are kept only in the database.  
+
  
 #### more
 
