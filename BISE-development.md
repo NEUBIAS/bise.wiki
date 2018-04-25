@@ -364,7 +364,7 @@ When you see some changes with `composer.json` or `composer.lock` files, then fi
 
     lando start
     
-and then
+and (please notice that your local web url e.g. [http://bisescratch.lndo.site/](http://bisescratch.lndo.site/) is now running) then
 
     lando composer install
 
