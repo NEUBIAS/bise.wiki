@@ -344,23 +344,31 @@ After importing configurations, your local biii.eu is in the `dev` state, the la
 
 ## Updating the Site (routine procedure!)
 
-To track changes in the Github neubias/bise (contributions by others!), you need to add neubias/bise as a remote repository in addition to your current `origin`. 
+Once you become successful in running biii.eu in your local machine, you can then start developing your site. In this small section, we explain the routine procedure to keep your local repo in sync to the Github repo (NEUBIAS/bise) so that your contribution can be made on top of the latest status of biii.eu development. 
+
+[This needs to be done only onece] To track changes in the Github neubias/bise (contributions by others!), you need to add neubias/bise as a remote repository in addition to your current `origin`. 
 
     git remote add upstream https://github.com/NeuBIAS/bise.git
 
-This adds neubias/bise as `upstream`. Then to update your local repo, first check your status
+This adds neubias/bise as `upstream`. 
+
+[From here, the routine procedure] To update your local repo, first check the status of your local repo
 
     git status
 
-If your status is clean, nothing left to commit, then (otherwise, add & commit or stash!)
+If your status is clean and nothing left to commit, then (otherwise, add & commit or stash!)
 
     git pull upstream dev
 
-When you see some changes with `composer.json` or `composer.lock` files, then 
+When you see some changes with `composer.json` or `composer.lock` files, then fire-up your lando machine
+
+    lando start
+    
+and then
 
     lando composer install
 
-It should install missing modules and updates configuration files. Be sure to run
+It should install missing modules and updates configuration files in your local repo. Be sure to run
 
 	 lando drush cr
 
@@ -369,6 +377,17 @@ to rebuild cache, then
     lando drush config-import
 
 To reflect changes in the configurations. If you are not Admin, please do not push changes to the `upstream`!
+
+After adding your changes and commit those changes, pull the `upstream` again. 
+
+    git pull upstram dev
+
+Then
+
+    git push origin dev
+ 
+To push your changes to your forked repo in the Github.  
+
 
 ## composer commands
 
