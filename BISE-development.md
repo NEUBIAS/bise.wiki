@@ -82,15 +82,21 @@ We use LANDO for all people developing biii.eu have exactly the same server envi
 
 It's possible to Develop biii.eu without Lando, but this then needs more installations such as AMP stack, composer and drush installation, setting up the right PHP version and so on... so you better avoid such condiguration burden and just go straight to install LANDO. 
 
-### Cloning
+### Forking the NEUBIAS-bise public repp
 
 First, go to
 
 <https://github.com/neubias/bise>
 
-and fork the site. In your forked repository (`<your-Github-username>bise`), find the url to clone the repository.  
+and fork the site. You should now have a forked repository with your account, the URL of which should look like
 
-    git clone git://<domain/yourusername/>bise
+    https://github.com/<your GitHub username>/bise
+
+### Cloning
+
+In your forked repository (`<your-Github-username>/bise`), find the url to clone the repository. It should look like
+
+    git clone git://github.com:<your-Github-username>/bise.git
 
 then move into the repo.
 
@@ -185,6 +191,8 @@ To provide database credentials, you need to create two files.
 
 These fils are both in .gitignore and not tracked. The reason is that they contain sensitive information, and also to adapt difference in your local settings and in the production site. For example, you need more composer-provided tools for development but these are not required in the production site. These tools are enabled in `settings.local.php`.  
 
+#### env file
+
 Let's first create `.env`. In your root, 
 
     wget -o .env https://gist.githubusercontent.com/miura/611200423c420f88e60a3e193aefd765/raw/edcde8577ef6dd81ff86195af40a3b1100fd340f/gistfile1.txt
@@ -206,7 +214,17 @@ and copy & paste below in `.env` file.
 	 
 This database credentials are not sensitive at all and also common to you all, if you set up the container using lando. 
 
-For `settings.local.php` 
+#### settings.local.php file
+
+For `settings.local.php`, change your directry first
+
+    cd web/sites/default
+
+then with the following command, you can download the file. 
+
+    wget https://gist.githubusercontent.com/miura/ec3fc9ff7c2338a7094449a1c761c516/raw/3804c809781bda6c7ea04dae2b31fbcdb5bbfeda/settings.local.php
+ 
+Alternatively, if you were unsuccessful with the command above, create the file by yourself.  
 
     touch web/sites/default/settings.local.php
     
@@ -265,7 +283,11 @@ then the actual import using lando command:
 
     lando db-import backup-2018-03-18T02-16-15.mysql.gz
 
-It takes 1-2 minutes to import the database. 
+It takes 1-2 minutes to import the database. After the database is successfully imported, please update the databse. 
+
+    lando drush updatedb
+    
+If no update is required, nothing happens. If required, list of tables that needs to be updated will be listed. Just say "yes" and do the updating. 
 
 Don't forget to remove the copied database dump!
 
