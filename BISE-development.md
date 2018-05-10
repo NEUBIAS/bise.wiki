@@ -180,17 +180,21 @@ when finished
 
 `lando composer install` is a way to send command to the appserver. In the same way, you can also drush like `lando drush cache-clear`
 
-### Add settings.local.php and .env
+### Add local files
 
-biii.eu should be in your local machine with the procedure down to here, but the site is without actual contents. All valuable information are stored in mysql database. We need to connect biii.eu to the database server in lando. 
+biii.eu should be in your local machine with the procedure down to here, but the site is without actual contents. All valuable information are stored in mysql database. We need to connect biii.eu to the database server run by lando. 
 
+<!--
 To provide database credentials, you need to create two files. 
 
 - .env : this file should be at the root, listing environmental variables. 
 - settings.local.php : uses the environment variables defined in `.env` and connects drupal to it's database. 
 
 These fils are both in .gitignore and not tracked. The reason is that they contain sensitive information, and also to adapt difference in your local settings and in the production site. For example, you need more composer-provided tools for development but these are not required in the production site. These tools are enabled in `settings.local.php`.  
+-->
+To provide database credentials, you need to have a setting file `settings.local.php` where you edit and add credentials to access database. This file is listed in `.gitignore` and not tracked by git because this file is for storing sensitive information that you do not want to expose it to the world, and also alows to have local settings that are different depending on each machine. For example, we need more tools for development but these tools are not required in the production site. These additional tools can be enabled in `settings.local.php`.  
 
+<!--
 #### env file
 
 Let's first create `.env`. In your root, 
@@ -213,10 +217,13 @@ and copy & paste below in `.env` file.
 	 MYSQL_USER="drupal8"
 	 
 This database credentials are not sensitive at all and also common to you all, if you set up the container using lando. 
+-->
 
 #### settings.local.php file
 
-For `settings.local.php`, change your directry first
+Since we all are using lando, access credentials to database is actually same. You can use the setting file off the shelf. 
+
+TO add `settings.local.php`, change your directry first
 
     cd web/sites/default
 
@@ -235,17 +242,16 @@ Open the file, copy & paste the code below.
 
 /** database settings
 **/
-
-$databases['default']['default'] = [
-  'database' => getenv('MYSQL_DATABASE'),
-  'driver' => 'mysql',
-  'host' => getenv('MYSQL_HOSTNAME'),
-  'namespace' => 'Drupal\\Core\\Database\\Driver\\mysql',
-  'password' => getenv('MYSQL_PASSWORD'),
-  'port' => getenv('MYSQL_PORT'),
+$databases['default']['default'] = array (
+  'database' => 'drupal8',
+  'username' => 'drupal8',
+  'password' => 'drupal8',
   'prefix' => '',
-  'username' => getenv('MYSQL_USER'),
-];
+  'host' => 'database',
+  'port' => '3306',
+  'namespace' => 'Drupal\\Core\\Database\\Driver\\mysql',
+  'driver' => 'mysql',
+);
 
 $settings['trusted_host_patterns'] = [
   '^www\.biii\.eu$',
