@@ -12,6 +12,7 @@ Each repository is basically a folder containing all files of a certain project.
 2. Click on `Fork`
 [[/images/to_fork.png]]
 3. After this, you should have a copy on your Github account!
+
 [[/images/forked.png]]
 
     You now have your own copy of the Bise repository in your account. Everything you modify will not change the Bise repository.
