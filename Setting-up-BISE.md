@@ -15,15 +15,19 @@ Each repository is basically a folder containing all files of a certain project.
 
 [[/images/forked.png]]
 
-    You now have your own copy of the Bise repository in your account. Everything you modify will not change the Bise repository.
+4. Now you can copy it to your machine. On your **Terminal**:
 
-2. Open **Terminal**
-3. Type `git clone` followed by the path. In this case, we have:
 ```sh
-$ git clone https://github.com/[USER-NAME]/bise.git
+$ git clone https://github.com/USER-NAME/bise.git
 ```
-Make sure to replace `[USER-NAME]` with your actual Github username
+
+Make sure to replace `USER-NAME` with your actual Github username.
 
 
+5. You can now navigate to the folder
 
+```sh
+$ cd bise
+```
 
+    You now have your own copy of the Bise repository in your account. Everything you modify will not change the Bise repository. So, feel free to explore and test!
