@@ -1,13 +1,18 @@
 When contributing to BISE - or any related project - the way to go is by using git. Git provides the structure for projects and  allows us to track changes. This means that, you are encourage to contribute!
 
+
 ## Step 1: Setting up Git
-For this tutorial, it is assumed that you already [created a GitHub account](https://github.com/join?source=header-home). If not, do it now! It's free.
+For this tutorial, it is assumed that you already [created a GitHub account](https://github.com/join?source=header-home). If not, do it now! It's free!
 
-## Step 2: Forking a repository
+## Step 2: Setting up a working copy in your computer
 
-Each repository is basically a folder containing all files of a certain project. 
+Each repository is basically a folder containing all files of a certain project. You need to copy the source to your account. This is called `fork` and you just need to click on it!
 
-1. On GitHub, navigate to your fork of the [Bise repository](https://github.com/NeuBIAS/bise/).
+1. On GitHub, navigate to the [Bise repository](https://github.com/NeuBIAS/bise/).
+2. Click on `Fork`
+[[/images/to_fork.png]]
+3. After this, you should have a copy on your Github account!
+[[/images/forked.png]]
 
     You now have your own copy of the Bise repository in your account. Everything you modify will not change the Bise repository.
 
