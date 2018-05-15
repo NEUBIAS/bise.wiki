@@ -15,9 +15,7 @@ with
 - \<WEBSITE\>, the website address (e.q. https://test.biii.eu/)
 - \<TAXONOMY-FILE.TSV\>, the path to the file containing the EDAM-bioimaging taxonomy in tsv format
 
-Before running the script
-
- is ran once on the server side, and edit the database directly to preserve the unique identifier of each terms, and their relation with software entries. 
+Basically, the script reads every taxonomy entry of the EDAM-bioimaging file. Then it reads every taxonomy term of the Drupal site and compare them to the EDAM-bioimaging ones. If the taxonomy term is not in the Drupal site, it is created and added. If the taxonomy already exists, any change is updated in the Drupal site.
 
 # Upstream process (update EDAM)
 Edam updating should be done in webprotege only. You can require an access from the link above. The additional keywords and biological terms suggested are regularly considered for synonyms or related terms , or main class, in Edam Bio Imaging. For rhis, this terms can be exported, or parsed with a list of software description having required them, by confirmed taggers role on BISE.
