@@ -20,5 +20,20 @@ Basically, the script reads every taxonomy entry of the EDAM-bioimaging file. Th
 **Actual state:**
 The idea of the script was to be able to execute it from a personal computer. Unfortunately, OVH doesn't allow connecting to its database from outside the servers. We then need to upload the script to the server and execute it there. While Python is installed in the server, we need to add modules to it (urllib3, mysqldb), something we wannot do at the moment because we don't have access to the admin account of the OVH databases.
 
+**Testing on your local instance of Biii:**
+In this case, you need to find the correct credentials to connect to the database. You can find them by executing
+
+`lando info`
+
+In the 'database' subpart, you will find 'creds' that will give you the user, password and database information. The 'external_connection' will give you the host and port information. Then you need to modify the following line in the script with the the personnal information of your installation:
+
+**Python 2.x**
+
+`dbBise2_dev = MySQLdb.connect(host='localhost', port=32769,  user='drupal8', passwd='drupal8', db='drupal8')`
+
+**Python 3.x**
+
+`dbBise2_dev = pymysql.connect(host='localhost', port=32769,  user='drupal8', passwd='drupal8', db='drupal8')`
+
 # Upstream process (update EDAM)
 Edam updating should be done in webprotege only. You can require an access from the link above. The additional keywords and biological terms suggested are regularly considered for synonyms or related terms , or main class, in Edam Bio Imaging. For rhis, this terms can be exported, or parsed with a list of software description having required them, by confirmed taggers role on BISE.
