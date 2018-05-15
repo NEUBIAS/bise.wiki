@@ -5,7 +5,15 @@ Operation class and Topic class are then reflected on Taxonomy called EDAM-Bioim
 
 # Downstream process (update BISE)
 
-The taxonomy terms in BISE should be updated only when there is an official release. For this, a script in Python, done by Florian Levet,  is ran once on the server side, and edit the database directly to preserve the unique identifier of each terms, and their relation with software entries. 
+The taxonomy terms in BISE should be updated only when there is an official release. For this, a Python script called "biseEU\_importer\_taxonomy.py", done by Florian Levet, has to be run on a computer with Python installed.
+	python.exe biseEU_importer_taxonomy.py -u username -p password -td website-address -i taxonomy-file.tsv
+with
+- username, the login of the administrator account of the drupal website
+- password, the password of the administrator account of the drupal website
+- website, the website address (e.q. https://test.biii.eu/)
+- taxonomy-file.tsv, the path to the file containing the EDAM-bioimaging taxonomy in tsv format 
+
+ is ran once on the server side, and edit the database directly to preserve the unique identifier of each terms, and their relation with software entries. 
 
 # Upstream process (update EDAM)
 Edam updating should be done in webprotege only. You can require an access from the link above. The additional keywords and biological terms suggested are regularly considered for synonyms or related terms , or main class, in Edam Bio Imaging. For rhis, this terms can be exported, or parsed with a list of software description having required them, by confirmed taggers role on BISE.
