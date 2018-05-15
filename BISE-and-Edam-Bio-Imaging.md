@@ -7,13 +7,15 @@ Operation class and Topic class are then reflected on Taxonomy called EDAM-Bioim
 
 The taxonomy terms in BISE should be updated only when there is an official release. For this, a Python script called "biseEU\_importer\_taxonomy.py", done by Florian Levet, has to be run on a computer with Python installed.
 
-`python.exe biseEU_importer_taxonomy.py -u username -p password -td website-address -i taxonomy-file.tsv`
+`python.exe biseEU_importer_taxonomy.py -u <USERNAME> -p <PASSWORD> -td <WEBSITE> -i <TAXONOMY-FILE.TSV>`
 
 with
-- username, the login of the administrator account of the drupal website
-- password, the password of the administrator account of the drupal website
-- website, the website address (e.q. https://test.biii.eu/)
-- taxonomy-file.tsv, the path to the file containing the EDAM-bioimaging taxonomy in tsv format 
+- <USERNAME>, the login of the administrator account of the drupal website
+- <PASSWORD>, the password of the administrator account of the drupal website
+- <WEBSITE>, the website address (e.q. https://test.biii.eu/)
+- <TAXONOMY-FILE.TSV>, the path to the file containing the EDAM-bioimaging taxonomy in tsv format
+
+Before running the script
 
  is ran once on the server side, and edit the database directly to preserve the unique identifier of each terms, and their relation with software entries. 
 
