@@ -17,5 +17,8 @@ with
 
 Basically, the script reads every taxonomy entry of the EDAM-bioimaging file. Then it reads every taxonomy term of the Drupal site and compare them to the EDAM-bioimaging ones. If the taxonomy term is not in the Drupal site, it is created and added. If the taxonomy already exists, any change is updated in the Drupal site.
 
+**Actual state:**
+The idea of the script was to be able to execute it from a personal computer. Unfortunately, OVH doesn't allow connecting to its database from outside the servers. We then need to upload the script to the server and execute it there. While Python is installed in the server, we need to add modules to it (urllib3, mysqldb), something we wannot do at the moment because we don't have access to the admin account of the OVH databases.
+
 # Upstream process (update EDAM)
 Edam updating should be done in webprotege only. You can require an access from the link above. The additional keywords and biological terms suggested are regularly considered for synonyms or related terms , or main class, in Edam Bio Imaging. For rhis, this terms can be exported, or parsed with a list of software description having required them, by confirmed taggers role on BISE.
