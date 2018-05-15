@@ -6,7 +6,9 @@ Operation class and Topic class are then reflected on Taxonomy called EDAM-Bioim
 # Downstream process (update BISE)
 
 The taxonomy terms in BISE should be updated only when there is an official release. For this, a Python script called "biseEU\_importer\_taxonomy.py", done by Florian Levet, has to be run on a computer with Python installed.
-	python.exe biseEU_importer_taxonomy.py -u username -p password -td website-address -i taxonomy-file.tsv
+
+`python.exe biseEU_importer_taxonomy.py -u username -p password -td website-address -i taxonomy-file.tsv`
+
 with
 - username, the login of the administrator account of the drupal website
 - password, the password of the administrator account of the drupal website
