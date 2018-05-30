@@ -15,10 +15,10 @@ with
 - \<WEBSITE\>, the website address (e.q. https://test.biii.eu/)
 - \<TAXONOMY-FILE.TSV\>, the path to the file containing the EDAM-bioimaging taxonomy in tsv format
 
-Basically, the script reads every taxonomy entry of the EDAM-bioimaging file. Then it reads every taxonomy term of the Drupal site and compare them to the EDAM-bioimaging ones. If the taxonomy term is not in the Drupal site, it is created and added. If the taxonomy already exists, any change is updated in the Drupal site.
+Basically, the script reads every taxonomy entry of the EDAM-bioimaging file. Then it reads every taxonomy term of the Drupal site and compares them to the EDAM-bioimaging ones. If the taxonomy term is not in the Drupal site, it is created and added. If the taxonomy already exists, any change is updated in the Drupal site.
 
 **Actual state:**
-The idea of the script was to be able to execute it from a personal computer. Unfortunately, OVH doesn't allow connecting to its database from outside the servers. We then need to upload the script to the server and execute it there. While Python is installed in the server, we need to add modules to it (urllib3, mysqldb), something we wannot do at the moment because we don't have access to the admin account of the OVH databases.
+The aim of the script was provide the ability to execute it from a personal computer. Unfortunately, OVH doesn't allow connecting to its database from outside the servers. We then need to upload the script to the server and execute it there. While Python is installed in the server, we need to add modules to it (urllib3, mysqldb), something we wannot do at the moment because we don't have access to the admin account of the OVH databases.
 
 **Testing on your local instance of Biii:**
 In this case, you need to find the correct credentials to connect to the database. You can find them by executing
