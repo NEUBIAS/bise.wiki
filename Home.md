@@ -4,7 +4,7 @@ Welcome to the bise wiki!
 
 Welcome to **BISE** - the open-source, **B**io **I**maging **S**earch **E**ngine. A collective effort initiated by NeuBias
 
-This wiki wiki wki is the main source of documentation for **developers** and **contributors** working with the BISE - or related - projects. If this is your first time hearing about BISE, we recommend starting with the [Neubias website][website].
+This wiki is the main source of documentation for **developers** and **contributors** working with the BISE - or related - projects. If this is your first time hearing about BISE, we recommend starting with the [Neubias website][website].
 
 
 ## Quick navigation
