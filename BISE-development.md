@@ -479,7 +479,7 @@ Befor start touching anything, you need to be up-to-date with others:
 
 Make sure that configuration files are up-to-date. For this check if there is any differece between configuration in database and in configuration files. 
 
-    lando drush config:diff
+    lando drush config:status
 
 If you were tidy last time when you worked, then there should be nothing to be exported. I If you see any difference, and you know that what you see in your local biii.indo is the latest state, do 
 
