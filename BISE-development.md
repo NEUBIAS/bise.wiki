@@ -779,7 +779,9 @@ For detailed explanations about overriding twig template files, please read thro
 - [TWIG FOR DRUPAL 8 DEVELOPMENT: TWIG TEMPLATING PART 1 OF 2](https://www.electriccitizen.com/blog/twig-drupal-8-development-twig-templating-part-1)
 
 
-##Administration
+## Administration
+
+Administrative tasks.
 
 ### Taking Care of Pull Requests: test locally
 
@@ -798,6 +800,10 @@ https://qiita.com/tarr1124/items/d807887418671adbc46f
 - Discuss with others, and decide which new features to be added to the master. 
 - Do merging locally from `dev` to `master`. If required, cherry pick commits! 
 - Push to the neubias/bise `master` branch
+
+#### Troubleshooting merging
+
+- SOmetimes, a conflict happens during the merge from `dev` to `master` with `composer.lock`. One frequent reason is the conflict in the hash-code of the installed packages. To resolve this, [read and follow the fix protocol here](https://blog.theodo.fr/2013/03/resolving-composer-merge-conflicts/).  
 
 ### Pulling from OHV.net
 
