@@ -114,20 +114,20 @@ When you finish a modification, you need to tell what you did. Each contribution
     - Add a file that didn't exist before 
     - update a piece of code in one or several places, but all related to the same function
 
-    For this example, you will add your name to the list of contributors.
+For this example, you will add your name to the list of contributors.
     
-    1. Open the file: contrib.md
-    2. Add your name following the format in the file
-    3. Save your modifications by git add and git commit as shown below:
+   1. Open the file: contrib.md
+   2. Add your name following the format in the file
+   3. Save your modifications by git add and git commit as shown below:
 
 ```sh
 git add . 
 git commit -m "Added info about YOUR NAME"
 ```
 
-    4. Submit your modifications to the server.
-    4.a WAIT! In big projects like this, it's is common that people might have dome some work while you were doing.
-    Always check if someone modified something before you push. This avoids several probles
+4. Submit your modifications to the server. WAIT! In big projects like this, it's is common that people might have dome some work while you were doing.
+
+**Always check if someone modified something before you push. This avoids several problems.**
 
 ```sh
 git remote add upstream https://github.com/neubias/bise.git
@@ -135,7 +135,7 @@ git pull upstream dev
 git push --set-upstream origin YOUR-BRANCH
 ```
 
-    5. Go to the online Github repository and you should see that:
+5. Go to the online Github repository and you should see that:
 
 ![](/images/pull-request-2.PNG)
 
@@ -143,7 +143,19 @@ and if you go to the NEUBIAS/bise, you should see:
 
 ![](/images/pull-request-3.PNG)
 
-    6. Great! Now we now you did something!
+ 6. Great! Now we now you did something!
+
+
+7. After the pull-request being accepted, it will be erased from the server. You may delete your local branch now.
+
+```sh
+git branch -d YOUR-BRANCH
+``` 
+
+
+
+
+## Examples (in development)
 
 
 When you develop, please fork the above repository to your own user account in Github. Then clone this forked repository to your local machine, and work on your development in the `dev` branch.
