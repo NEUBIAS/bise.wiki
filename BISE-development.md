@@ -152,92 +152,18 @@ and if you go to the NEUBIAS/bise, you should see:
 git branch -d YOUR-BRANCH
 ``` 
 
+## Starting the Server
+    - Requirements: Local copy (clone) of the NEUBIAS/BISE repository, in the `dev` branch.
 
-
-
-## Examples (in development)
-
-
-When you develop, please fork the above repository to your own user account in Github. Then clone this forked repository to your local machine, and work on your development in the `dev` branch.
-
-Changes should be committed and then pushed to your repo. To integrate your changes, please issue a pull request to the main repository at github.com/neubias/bise. There will be more detailed instruction in below.
-
-![](fig/BISE2developmentScheme_20180315b.png)
-
-The above figure is the scheme of development process. In the middle of the top row is the Github repository (NEUBIAS/bise). Forked repository is not shown in above, but from that forked repo in Github, clone the repository to your local machine ("Local" at the left). Changes are pushed to your own forked-repo in Github (<your username>/bise), and a pull request to the upstream (NEUBIAS/bise) is issued. Accepted changes will be later pulled from OVH server where the prodiction site is running (biii.eu).
-
-For any development, please commit your changes in the `dev` branch and push to your origin and then issue a pull request to the upstream (NEUBIAS/bise). The status of `dev` branch is running in test.biii.eu. The production site (biii.eu) is always at the state of `master` branch.
-
-There are 3 different types of development.
-
-**Codes**
-
-- adding / removing modules
-- adding custom module
-- editing the theme (twig codes)
-
-For these changes, please first do it in your local machine and test. If it works successfully, please commit changes in the `dev` branch and push it to Github.
-
-**Configurations**
-
-- Adding / Removing / Editing blocks, fileds, views
-
-Please first try these changes in your local machine. These chages are initially stored only in the databse. Please first export those changes in your local machine using `druch config-export`. Then commit the changes in the `dev` branch and push to the Github.
-
-**Contents**
-
-- Adding / Editing new entries (software, teacihng material, image data pages).
-- Adding taxonomy terms
-
-For these changes, please do them directly in the production site using GUI, as we do not keep these contents as files, not being tracked by Git. Additions and edits of contents are kept only in the database.  
-
-
-#### more
-
-- [TEAM DEVELOPMENT WITH DRUPAL 8 AND CONFIGURATION MANAGEMENT ON HARTE RESEARCH INSTITUTE](https://www.amazeelabs.com/en/team-development-drupal-8-and-configuration-management-harte-research-institute)
-- [Don't sync Drupal files to local environments. Redirect them Instead.](https://getlevelten.com/blog/mark-carver/dont-sync-drupal-files-local-environments-redirect-them-instead)
-
-## Cloning the Site
-
-
-
-### Forking the NEUBIAS-bise public repp
-
-First, go to
-
-<https://github.com/neubias/bise>
-
-and fork the site. You should now have a forked repository with your account, the URL of which should look like
-
-    https://github.com/<your GitHub username>/bise
-
-### Cloning
-
-In your forked repository (`<your-Github-username>/bise`), find the url to clone the repository. It should look like
-
-    git clone git://github.com:<your-Github-username>/bise.git
-
-then move into the repo.
-
-
-    cd bise
-
-### Use branch `dev`
-
-In your local environment, please use only `dev` branch.
-
-```sh
-git checkout dev
-```
-
-`master` branch is reserved only for the production site, and any changes during development should be done in dev branch. Likewise, please push and pull request only `dev` branch. Following procedure should all be done in `dev`.
+    
 
 ### Initialize and Starting lando    
 
 Let's initiallize lando.
 
-
+```sh
     lando init
+```
 
 UI asks you the following:
 
@@ -246,12 +172,15 @@ UI asks you the following:
 - call this app > 'bisescratch'
 
 This is exactly same as the configuration in .lando.yml, and we do `lando init` just to log the location of this app in ~/.lando/ . So just to confirm that no changes have been made
-
+```sh
     git status
+    git pull upstream dev
+```
 
 It should then say that there is no change. Now, let's launch the container.
-
+```sh
     lando start
+```
 
 It takes several minutes initially to prepare servers and databases, as docker images are pulled from several places. Lando manages these perparations and start them individually. Below is the stdout in my case.  
 
@@ -263,11 +192,14 @@ At the bottom of the image below, several URLs are show in green. These are the 
 
 At the moment, accessing this URL does not show anything. We need to prepare a bit more.
 
+
 ### Installation using composer
 
 We need to use `composer` to install many Drupal core and module files. `composer` is a dependency manager for PHP programs (if you know Java, it's like maven). Recipe for this dependency is written in `composer.json`, the file you see in the app root. Let's resove the dependency.
 
+```sh
     lando composer install
+```
 
 Installation process takes several minutes. The figure below is showing about top 1/3 of stdout.
 
@@ -280,6 +212,13 @@ Installation process takes several minutes. The figure below is showing about to
 - [Troubleshooting Composer](https://www.drupal.org/docs/develop/using-composer/troubleshooting-composer)
 - [Update core via Composer (option 4)](https://www.drupal.org/docs/8/update/update-core-via-composer-option-4)
 - [Drupal 8 Composer Best Practices](https://www.lullabot.com/articles/drupal-8-composer-best-practices)
+
+#### more
+
+- [TEAM DEVELOPMENT WITH DRUPAL 8 AND CONFIGURATION MANAGEMENT ON HARTE RESEARCH INSTITUTE](https://www.amazeelabs.com/en/team-development-drupal-8-and-configuration-management-harte-research-institute)
+- [Don't sync Drupal files to local environments. Redirect them Instead.](https://getlevelten.com/blog/mark-carver/dont-sync-drupal-files-local-environments-redirect-them-instead)
+
+
 
 ### useful commands (alternative)
 
@@ -299,33 +238,36 @@ when finished
 
 `lando composer install` is a way to send command to the appserver. In the same way, you can also drush like `lando drush cache-clear`
 
+
 ### Add local files
 
-biii.eu should be in your local machine with the procedure down to here, but the site is without actual contents. All valuable information are stored in mysql database. We need to connect biii.eu to the database server run by lando.
+biii.eu should be in your local machine with the procedure down to here, but the site is without actual contents. All valuable information is stored in a mysql database. We need to connect biii.eu to the database server run by lando.
 
-<!--
 To provide database credentials, you need to create two files.
 
 - .env : this file should be at the root, listing environmental variables.
 - settings.local.php : uses the environment variables defined in `.env` and connects drupal to it's database.
 
-These fils are both in .gitignore and not tracked. The reason is that they contain sensitive information, and also to adapt difference in your local settings and in the production site. For example, you need more composer-provided tools for development but these are not required in the production site. These tools are enabled in `settings.local.php`.  
--->
+
 To provide database credentials, you need to have a setting file `settings.local.php` where you edit and add credentials to access database. This file is listed in `.gitignore` and not tracked by git because this file is for storing sensitive information that you do not want to expose it to the world, and also alows to have local settings that are different depending on each machine. For example, we need more tools for development but these tools are not required in the production site. These additional tools can be enabled in `settings.local.php`.  
 
-<!--
+
 #### env file
 
 Let's first create `.env`. In your root,
-
+```sh
     wget -o .env https://gist.githubusercontent.com/miura/611200423c420f88e60a3e193aefd765/raw/edcde8577ef6dd81ff86195af40a3b1100fd340f/gistfile1.txt
-
+```
 The command above will create a dot file `.env` with required information for the webserver to access the database created by LANDO.
+
+We also provide another file `.env-template`. You can rename that file to `.env`
 
 If above file does not work, delete it and then in your root,
 
+```sh
     touch .env
     edit .env
+```
 
 and copy & paste below in `.env` file.
 
@@ -336,23 +278,30 @@ and copy & paste below in `.env` file.
 	 MYSQL_USER="drupal8"
 
 This database credentials are not sensitive at all and also common to you all, if you set up the container using lando.
--->
+
 
 #### settings.local.php file
 
-Since we all are using lando, access credentials to database is actually same. You can use the setting file off the shelf.
+Since we all are using lando, access credentials to database is actually the same. You can use the setting file off the shelf.
 
 TO add `settings.local.php`, change your directry first
-
+```sh
     cd web/sites/default
+```
 
 then with the following command, you can download the file.
 
+```sh
     wget https://gist.githubusercontent.com/miura/ec3fc9ff7c2338a7094449a1c761c516/raw/3804c809781bda6c7ea04dae2b31fbcdb5bbfeda/settings.local.php
+```
 
 Alternatively, if you were unsuccessful with the command above, create the file by yourself.  
 
+```sh
     touch web/sites/default/settings.local.php
+```
+
+We also provide a file `settings.local.php-template`. 
 
 Open the file, copy & paste the code below.
 
@@ -392,25 +341,33 @@ $settings['cache']['bins']['render'] = 'cache.backend.null';
 $settings['cache']['bins']['dynamic_page_cache'] = 'cache.backend.null';
 $settings['skip_permissions_hardening'] = TRUE;
 ```
+
+
 #### more
 
 - [setting.local.php](https://modulesunraveled.com/drupal-8-composer-and-configuration-management/configuring-settingsphp-and-settingslocalphp)
 - [example.settings.local.php](https://api.drupal.org/api/drupal/sites%21example.settings.local.php/8.6.x)
 
+
 ### Import database
 
 Now, data need to be imported. Please ask Perrine or Kota for a copy of the latest database dump. Then the dump should be copied to your app root. For example:
 
+```sh
     pwd # should be in the app root
     cp ~/Downloads/backup-2018-03-18T02-16-15.mysql.gz .
+```
 
 then the actual import using lando command:
-
+```sh
     lando db-import backup-2018-03-18T02-16-15.mysql.gz
+```
 
-It takes 1-2 minutes to import the database. After the database is successfully imported, please update the databse.
+It takes 1-2 minutes to import the database. After the database is successfully imported, please update the database.
 
+```sh
     lando drush updatedb
+```
 
 If no update is required, nothing happens. If required, list of tables that needs to be updated will be listed. Just say "yes" and do the updating.
 
@@ -447,6 +404,61 @@ Please laso confirm that nothing has been changed in terms of Git tracking.
 
 	nothing to commit, working tree clean
 ```
+
+
+
+## Examples
+
+When you develop, please follow the workflow described in the previous section. And, in case of doubt, ask us. We are here to help =)
+You can also post a suggestion as a [Issue](https://github.com/NeuBIAS/bise/issues/new).
+
+### Overview of the development
+
+![](fig/BISE2developmentScheme_20180315b.png)
+
+The above figure is the scheme of development process. In the middle of the top row is the Github repository (NEUBIAS/bise). Forked repository is not shown in above, but from that forked repo in Github, clone the repository to your local machine ("Local" at the left). Changes are pushed to your own forked-repo in Github (<your username>/bise), and a pull request to the upstream (NEUBIAS/bise) is issued. Accepted changes will be later pulled from OVH server where the prodiction site is running (biii.eu).
+
+For any development, please commit your changes in the `dev` branch and push to your origin and then issue a pull request to the upstream (NEUBIAS/bise). The status of `dev` branch is running in test.biii.eu. The production site (biii.eu) is always at the state of `master` branch.
+
+
+As a rule, you first test your modifications locally and just after sucessfull testing, you submit your modifications as a `pull request`.
+
+
+There are 3 different types of development.
+
+**Codes**
+
+- adding / removing modules
+- adding custom module
+- editing the theme (twig codes)
+
+For these changes, please first do it in your local machine and test. If it works successfully, please commit changes in the `dev` branch and push it to Github.
+
+**Configurations**
+
+- Adding / Removing / Editing blocks, fileds, views
+
+Please first try these changes in your local machine. These chages are initially stored only in the databse. Please first export those changes in your local machine using `druch config-export`. Then commit the changes in the `dev` branch and push to the Github.
+
+**Contents**
+
+- Adding / Editing new entries (software, teacihng material, image data pages).
+- Adding taxonomy terms
+
+For these changes, please do them directly in the production site using GUI, as we do not keep these contents as files, not being tracked by Git. Additions and edits of contents are kept only in the database.  
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 ### Import configuration files
 
