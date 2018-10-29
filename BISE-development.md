@@ -29,7 +29,9 @@ By the end of this tutorial, you should be able to contribute to Bise and have y
   - Submitting your modifications; i.e. contributing!
   - Examples of contributions
 
-## 1 - Installing LANDO
+## Setting Up the Development Environment
+
+### 1 - Installing LANDO
 
 Here is the step by step instruction for runnning an instance of biii.eu locally in your machine for development.
 
@@ -47,7 +49,7 @@ We use LANDO for all people developing biii.eu have exactly the same server envi
 
 It's possible to Develop biii.eu without Lando, but this then needs more installations such as AMP stack, composer and drush installation, setting up the right PHP version and so on... so you better avoid such condiguration burden and just go straight to install LANDO.
 
-## 2 - Getting the source codes
+### 2 - Getting the source codes
 
 The main development hub is our github repository - this is where all the source code is kept:
 
@@ -57,26 +59,25 @@ For this tutorial, it is assumed that you already [have a GitHub account](https:
 
 Github is a online repository that has version control. This allows that many people contribute to the same project and work together while making sure that we can revert modifications. We are not going to cover all of Github here but just some basics.
 
-### Forking the Bise repository
+#### Forking the Bise repository
 
-** The forking is only necessary if you are an external contributor **
-Each repository is basically a folder containing all files of a certain project. You need to copy the source to your account. This is called `fork` and you just need to click on it!
+**The forking is only necessary if you are an external contributor.** Each repository is basically a folder containing all files of a certain project. You need to copy the source to your account. This is called `fork` and you just need to click on it!
 
 1. On GitHub, navigate to the [Bise repository](https://github.com/NeuBIAS/bise/).
 2. Click on `Fork`
-![](/images/to_fork.png)
+![](images/to_fork.png)
 3. After this, you should have a copy off all source codes in your Github account!
 
-![](/images/forked.png)
+![](images/forked.png)
 
 
-### Repository structure
+#### Repository structure
 
 Code in Github is separated in `branches`. Two branches are speciall:
   - `Master`: This is the production code and the version running in the server.
-  - `Dev`: This is a development branch. This is the version where tests are made and the contributions are tested.
+  - `Dev`: This is a development branch. This is the version where tests are made and the contributions are tested. We will come to the actual usages later in the "Actual Development" section. 
 
-### Cloning your Repository
+#### Cloning your Repository
   When you `fork` a `branch`, you have a copy of the code online. Sure you can modify the files online, however, we need to have the files locally on our computer. That way, we can also perform the tests. Copying all the files from a repository online is called `cloning`.
 
   There are many ways of doing that, either with Github user interface or the command line.
@@ -90,70 +91,9 @@ Navigate to the folder you want to keep the files and type:
   $ cd bise
   ```
 
-### Github workflow
-
-Github provides a great visualization of the workflow of develomnent:
-
-https://guides.github.com/introduction/flow/
-
-Now, we will se the codes and specific comments for our project:
-
-#### 1. Create a branch from DEV
-
-Unless you know what you are doing :wink:, you will create a branch from the most updated version of the code, i.e branch `dev`:
-
-```sh 
-$ git checkout -b MY-BRANCH-NAME
-```
-
-Now you have a copy of the branch `dev` and you can make all the modifications you want!
-
-#### 2. Commit the changes
-
-When you finish a modification, you need to tell what you did. Each contribution should be contained. For example:
-    - Add a file that didn't exist before 
-    - update a piece of code in one or several places, but all related to the same function
-
-For this example, you will add your name to the list of contributors.
-    
-   1. Open the file: contrib.md
-   2. Add your name following the format in the file
-   3. Save your modifications by git add and git commit as shown below:
-
-```sh
-git add . 
-git commit -m "Added info about YOUR NAME"
-```
-
-4. Submit your modifications to the server. WAIT! In big projects like this, it's is common that people might have dome some work while you were doing.
-
-**Always check if someone modified something before you push. This avoids several problems.**
-
-```sh
-git remote add upstream https://github.com/neubias/bise.git
-git pull upstream dev
-git push --set-upstream origin YOUR-BRANCH
-```
-
-5. Go to the online Github repository and you should see that:
-
-![](/images/pull-request-2.PNG)
-
-and if you go to the NEUBIAS/bise, you should see:
-
-![](/images/pull-request-3.PNG)
-
- 6. Great! Now we now you did something!
-
-
-7. After the pull-request being accepted, it will be erased from the server. You may delete your local branch now.
-
-```sh
-git branch -d YOUR-BRANCH
-``` 
-
 ## Starting the Server
-    - Requirements: Local copy (clone) of the NEUBIAS/BISE repository, in the `dev` branch.
+
+- Requirements: Local copy (clone) of the NEUBIAS/BISE repository, in the `dev` branch.
 
     
 
@@ -190,12 +130,12 @@ At the bottom of the image below, several URLs are show in green. These are the 
 
 <http://bisescratch.lndo.site>
 
-At the moment, accessing this URL does not show anything. We need to prepare a bit more.
+At the moment, accessing this URL does not show anything. We need to install PHP modules by downloading them to have those files in your local BISE.
 
 
-### Installation using composer
+### Installation of PHP modules using composer
 
-We need to use `composer` to install many Drupal core and module files. `composer` is a dependency manager for PHP programs (if you know Java, it's like maven). Recipe for this dependency is written in `composer.json`, the file you see in the app root. Let's resove the dependency.
+We use a commandline tool `composer` to install many Drupal core and module files. `composer` is a dependency manager for PHP programs (if you know Java, it's like maven). Recipe for this dependency is written in `composer.json`, the file you see in the app root. Let's resove the dependency (again, if you know Java, `composer.json` is like `pom.xml` in Java).
 
 ```sh
     lando composer install
@@ -239,9 +179,9 @@ when finished
 `lando composer install` is a way to send command to the appserver. In the same way, you can also drush like `lando drush cache-clear`
 
 
-### Add local files
+### Add local files manually
 
-biii.eu should be in your local machine with the procedure down to here, but the site is without actual contents. All valuable information is stored in a mysql database. We need to connect biii.eu to the database server run by lando.
+Most of the files you need for biii.eu should be now in your local machine, but the site is without actual contents. All valuable information is stored in a mysql database. We need to connect biii.eu to the database server run by lando.
 
 To provide database credentials, you need to create two files.
 
