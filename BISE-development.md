@@ -1,20 +1,35 @@
 # Instructions for biii.eu Development
 
-Date: 20180320 (updated 20180411)  
+Date: 20180320 (updated 20181028)  
 Status: Draft
 
 ## Table of Contents  
 
 * [Outline of the development](#outline-of-the-development)
-* [Installing Lando](#installing-lando)
-* [Cloning the site](#cloning-the-site)
-* [Updating the site](#update-the-site)
-* [Composer commands](#composer-commands)
-* [Development](#development)
-    * [Policy](#policy)
-    * [Workflow 1: Installing new modules](#workflow-1-installing-new-modules)
-    * [Workflow 2: Configuring a Module](#workflow-2-configuring-a-module)
-    * [Workflow 3: Configuring in General](#workflow-3-configuring-in-general)
+* [Setting Up Your Environment]()
+  * [1 Installing Lando](#installing-lando)
+  * [2 Getting the source codes](#cloning-the-site)
+     * [Forking the Bise repository]()
+     * [Repository structure]()
+     * [Cloning your Repository]()
+  * [3 Setting Up the Local Server](#update-the-site)
+     * [Initialize and Starting lando] ()
+     * [Installation of PHP modules using composer]()
+  * [4 - Add local files manually]()
+  * [5 - Import database] ()
+  * [6 - Run BISE]()
+  * [7 - Import BISE configurations from files to the database]()
+* [How to Develop](#development)
+   * [GitHub Workflow]()
+   * [Overview of Development]()
+   * [Updating your local site (Routine procedure)]()
+   * [Composer commands](#composer-commands)
+   * [drush commands]()
+* [Actual Development]() 
+   * [Policy](#policy)
+   * [Workflow 1: Installing new modules](#workflow-1-installing-new-modules)
+   * [Workflow 2: Configuring a Module](#workflow-2-configuring-a-module)
+   * [Workflow 3: Configuring in General](#workflow-3-configuring-in-general)
     * [Workflow 4: pushing to Github and issueing a pull request](#workflow-4-pushing-to-github-and-issueing-a-pull-request)
 * [Development: Custom Modules](#development-custom-modules)
 * [Development: Custom Theme "Bise"](#development-custom-theme-bise)
@@ -29,7 +44,7 @@ By the end of this tutorial, you should be able to contribute to Bise and have y
   - Submitting your modifications; i.e. contributing!
   - Examples of contributions
 
-## Setting Up the Development Environment
+## Setting Up a Development Environment
 
 ### 1 - Installing LANDO
 
@@ -91,13 +106,12 @@ Navigate to the folder you want to keep the files and type:
   $ cd bise
   ```
 
-## Starting the Server
+### 3 - Setting Up the Local Server
 
 - Requirements: Local copy (clone) of the NEUBIAS/BISE repository, in the `dev` branch.
 
-    
 
-### Initialize and Starting lando    
+#### Initialize and Starting lando    
 
 Let's initiallize lando.
 
@@ -133,7 +147,7 @@ At the bottom of the image below, several URLs are show in green. These are the 
 At the moment, accessing this URL does not show anything. We need to install PHP modules by downloading them to have those files in your local BISE.
 
 
-### Installation of PHP modules using composer
+#### Installation of PHP modules using composer
 
 We use a commandline tool `composer` to install many Drupal core and module files. `composer` is a dependency manager for PHP programs (if you know Java, it's like maven). Recipe for this dependency is written in `composer.json`, the file you see in the app root. Let's resove the dependency (again, if you know Java, `composer.json` is like `pom.xml` in Java).
 
@@ -160,7 +174,7 @@ Installation process takes several minutes. The figure below is showing about to
 
 
 
-### useful commands (alternative)
+#### useful commands (alternative)
 
 This is another way of doing `composer install`, which shows you also how to access the console of the container (the app server).
 
@@ -179,7 +193,7 @@ when finished
 `lando composer install` is a way to send command to the appserver. In the same way, you can also drush like `lando drush cache-clear`
 
 
-### Add local files manually
+### 4 - Add local files manually
 
 Most of the files you need for biii.eu should be now in your local machine, but the site is without actual contents. All valuable information is stored in a mysql database. We need to connect biii.eu to the database server run by lando.
 
@@ -289,7 +303,7 @@ $settings['skip_permissions_hardening'] = TRUE;
 - [example.settings.local.php](https://api.drupal.org/api/drupal/sites%21example.settings.local.php/8.6.x)
 
 
-### Import database
+### 5 - Import database
 
 Now, data need to be imported. Please ask Perrine or Kota for a copy of the latest database dump. Then the dump should be copied to your app root. For example:
 
@@ -315,7 +329,7 @@ Don't forget to remove the copied database dump!
 
     rm backup-2018-03-18T02-16-15.mysql.gz
 
-### Wrap up
+### 6 - [Run BISE]
 
 Let's wrap everything up. The easiest way is to use `drush` via lando and rebuild the cache.
 
@@ -327,7 +341,7 @@ This cache rebuilding command is the same as in its abbrebiated form:
 
 Run this command to rebuild cache, and many problems will be solved just by this. Cache-rebuilding is a very powerful command to realign the site and the database, which may occur during development, which then ends up in non-respoding site. If you encounter such a trouble, you might want to use this command.
 
-### Check that it's running
+#### Check that it's running
 
 Now, access
 
@@ -345,12 +359,136 @@ Please laso confirm that nothing has been changed in terms of Git tracking.
 	nothing to commit, working tree clean
 ```
 
+### 7 - Import BISE configurations from files to the database
+
+After confirming that your local biii.eu is running, let's import configuration files. As the configuration of the web site imported from the production site is based on the `master` branch and lagged behind form the `dev` branch, it's always important to update the configuration to the latesd `dev` state. All these configrations are sotred as text files (.yml files) under `web/sites/config/sync/`. These configrations written in .yml files should be imported to the database, so that biii.eu becomes in `dev` state.
+
+```
+git checkout dev
+```
+
+Then we use `lando drush config-import`.
+
+```sh
+miura:bisefork miura$ lando drush config-import
++------------+---------------------------------------------+-----------+
+| Collection | Config                                      | Operation |
++------------+---------------------------------------------+-----------+
+|            | image.style.thumbnail_100x100_strict_resize | Create    |
+|            | tour.tour.honeypot                          | Create    |
+|            | image.style.thumbnail                       | Update    |
+|            | redirect.settings                           | Update    |
+|            | views.view.recent                           | Update    |
+|            | tour.tour.honeypot                          | Delete    |
+|            | structure_sync.data                         | Delete    |
++------------+---------------------------------------------+-----------+
+
+ Import the listed configuration changes? (yes/no) [yes]:
+```
+
+You will see a table listing required creation, updating and deletion of condigurations. Just type yes and return.
+
+```sh
+> yes
+
+ [notice] Synchronized configuration: delete tour.tour.honeypot.
+ [notice] Synchronized configuration: delete structure_sync.data.
+ [notice] Synchronized configuration: create image.style.thumbnail_100x100_strict_resize.
+ [notice] Synchronized configuration: create tour.tour.honeypot.
+ [notice] Synchronized configuration: update image.style.thumbnail.
+ [notice] Synchronized configuration: update redirect.settings.
+ [notice] Synchronized configuration: update views.view.recent.
+ [notice] Finalizing configuration synchronization.
+ [success] The configuration was imported successfully.
+```
+
+After importing configurations, your local biii.eu is in the `dev` state, the latest condition.
+
+Let's then try updating the databse
+
+    lando drush updatedb
+
+If there is no change in the sturcture of database, there is no need of updating but if there is, then follow the instruction in the console and update the database. 
+
+After this, rebuid the cache by
+
+    lando drush cr
+    
+Check your local site and see that it's working. 
+    
+
+## How to Develop BISE
+
+When you develop, please be sure to use `git` to track your changes and contibute via pull request - details are described in **Github Workflow** section below. 
+
+It's important to know that there are two types of development: **codes** and **configurations**. Especially for configuration development, the changes you add to BISE happens only in the database so there is a procesure of exporting changes from the database to configuration files, which then can be tracked by Git (see more details in "Overview of Development" section). 
 
 
-## Examples
-
-When you develop, please follow the workflow described in the previous section. And, in case of doubt, ask us. We are here to help =)
+In case of doubt, ask us. We are here to help =)
 You can also post a suggestion as a [Issue](https://github.com/NeuBIAS/bise/issues/new).
+
+### Github workflow
+
+Github provides a great visualization of the workflow of develomnent:
+
+https://guides.github.com/introduction/flow/
+
+Now, we will see the codes and specific comments for our project:
+
+#### 1. Create a branch from DEV
+
+Unless you know what you are doing :wink:, you will create a branch from the most updated version of the code, i.e branch `dev`:
+
+```sh 
+$ git checkout -b MY-BRANCH-NAME
+```
+
+Now you have a copy of the branch `dev` and you can make all the modifications you want!
+
+#### 2. Commit the changes
+
+When you finish a modification, you need to tell what you did. Each contribution should be contained. For example:
+    - Add a file that didn't exist before 
+    - update a piece of code in one or several places, but all related to the same function
+
+For this example, you will add your name to the list of contributors.
+    
+   1. Open the file: contrib.md
+   2. Add your name following the format in the file
+   3. Save your modifications by git add and git commit as shown below:
+
+```sh
+git add . 
+git commit -m "Added info about YOUR NAME"
+```
+
+4. Submit your modifications to the server. WAIT! In big projects like this, it's is common that people might have dome some work while you were doing.
+
+**Always check if someone modified something before you push. This avoids several problems.**
+
+```sh
+git remote add upstream https://github.com/neubias/bise.git
+git pull upstream dev
+git push --set-upstream origin YOUR-BRANCH
+```
+
+5. Go to the online Github repository and you should see that:
+
+![](images/pull-request-2.PNG)
+
+and if you go to the NEUBIAS/bise, you should see:
+
+![](images/pull-request-3.PNG)
+
+ 6. Great! Now we now you did something!
+
+
+7. After the pull-request being accepted, it will be erased from the server. You may delete your local branch now.
+
+```sh
+git branch -d YOUR-BRANCH
+``` 
+
 
 ### Overview of the development
 
@@ -388,60 +526,7 @@ Please first try these changes in your local machine. These chages are initially
 For these changes, please do them directly in the production site using GUI, as we do not keep these contents as files, not being tracked by Git. Additions and edits of contents are kept only in the database.  
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-### Import configuration files
-
-After confirming that your local biii.eu is running, let's import configuration files. As the configuration of the web site imported from the production site is based on the `master` branch and lagged behind form the `dev` branch, it's always important to update the configuration to the latesd `dev` state. All these configrations are sotred as text files (.yml files) under `web/sites/config/sync/`. These configrations written in .yml files should be imported to the database, so that biii.eu becomes in `dev` state.
-
-For this, we use `lando drush config-import`.
-
-```sh
-miura:bisefork miura$ lando drush config-import
-+------------+---------------------------------------------+-----------+
-| Collection | Config                                      | Operation |
-+------------+---------------------------------------------+-----------+
-|            | image.style.thumbnail_100x100_strict_resize | Create    |
-|            | tour.tour.honeypot                          | Create    |
-|            | image.style.thumbnail                       | Update    |
-|            | redirect.settings                           | Update    |
-|            | views.view.recent                           | Update    |
-|            | tour.tour.honeypot                          | Delete    |
-|            | structure_sync.data                         | Delete    |
-+------------+---------------------------------------------+-----------+
-
- Import the listed configuration changes? (yes/no) [yes]:
-```
-
-You will see a table listing required creation, updating and deletion of condigurations. Just type yes and return.
-
-```sh
-> yes
-
- [notice] Synchronized configuration: delete tour.tour.honeypot.
- [notice] Synchronized configuration: delete structure_sync.data.
- [notice] Synchronized configuration: create image.style.thumbnail_100x100_strict_resize.
- [notice] Synchronized configuration: create tour.tour.honeypot.
- [notice] Synchronized configuration: update image.style.thumbnail.
- [notice] Synchronized configuration: update redirect.settings.
- [notice] Synchronized configuration: update views.view.recent.
- [notice] Finalizing configuration synchronization.
- [success] The configuration was imported successfully.
-```
-
-After importing configurations, your local biii.eu is in the `dev` state, the latest condition.
-
-## Updating the Site (routine procedure!)
+### Updating the Site (routine procedure!)
 
 Once you become successful in running biii.eu in your local machine, you can then start developing your site. In this small section, we explain the routine procedure to keep your local repo in sync to the Github repo (NEUBIAS/bise) so that your contribution can be made on top of the latest status of biii.eu development.
 
@@ -475,7 +560,7 @@ to rebuild cache, then
 
     lando drush config-import
 
-To reflect changes in the configurations. If you are not Admin, please do not push changes to the `upstream`!
+<!-- To reflect changes in the configurations. If you are not Admin, please do not push changes to the `upstream`!
 
 After adding your changes and commit those changes, pull the `upstream` again.
 
@@ -486,13 +571,11 @@ Then
     git push origin dev
 
 To push your changes to your forked repo in the Github.  
-
-
-## composer commands
-
-Additional information useful for developing biii.eu is written in this section.
+-->
 
 ### composer commands
+
+Additional information useful for developing biii.eu is written in this section.
 
 To login to the container appserver
 
@@ -528,7 +611,7 @@ Composer is a general tool for PHP programming. The video in the following page 
 
 <https://drushcommands.com/drush-9x/>
 
-## Development
+## Actual Development
 
 ### Policy
 
