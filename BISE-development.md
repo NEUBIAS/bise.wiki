@@ -6,26 +6,26 @@ Status: Draft
 ## Table of Contents  
 
 * [Outline of the development](#outline-of-the-development)
-* [Setting Up Your Environment]()
-  * [1 Installing Lando](#installing-lando)
-  * [2 Getting the source codes](#cloning-the-site)
-     * [Forking the Bise repository]()
-     * [Repository structure]()
-     * [Cloning your Repository]()
-  * [3 Setting Up the Local Server](#update-the-site)
-     * [Initialize and Starting lando] ()
-     * [Installation of PHP modules using composer]()
-  * [4 - Add local files manually]()
-  * [5 - Import database] ()
-  * [6 - Run BISE]()
-  * [7 - Import BISE configurations from files to the database]()
-* [How to Develop](#development)
-   * [GitHub Workflow]()
-   * [Overview of Development]()
-   * [Updating your local site (Routine procedure)]()
+* [Setting Up Your Environment](#setting-up-a-development-environment)
+  * [1 Installing Lando](#1---installing-lando)
+  * [2 Getting the source codes](#2---getting-the-source-codes)
+     * [Forking the Bise repository](#forking-the-bise-repository)
+     * [Repository structure](#repository-structure)
+     * [Cloning your Repository](#cloning-your-repository)
+  * [3 Setting Up the Local Server](#3---setting-up-the-local-server)
+     * [Initialize and Starting lando](#initialize-and-starting-lando)
+     * [Installation of PHP modules using composer](#installation-of-php-modules-using-composer)
+  * [4 - Add local files manually](#4---add-local-files-manually)
+  * [5 - Import database](#5---import-database)
+  * [6 - Run BISE](#6---run-bise)
+  * [7 - Import BISE configurations from files to the database](#7---import-bise-configurations-from-files-to-the-database)
+* [How to Develop](#how-to-develop-bise)
+   * [GitHub Workflow](#github-workflow)
+   * [Overview of Development](#overview-of-the-development)
+   * [Updating your local site (Routine procedure)](#updating-the-site-routine-procedure)
    * [Composer commands](#composer-commands)
-   * [drush commands]()
-* [Actual Development]() 
+   * [drush commands](#drush-commands)
+* [Actual Development](#actual-development) 
    * [Policy](#policy)
    * [Workflow 1: Installing new modules](#workflow-1-installing-new-modules)
    * [Workflow 2: Configuring a Module](#workflow-2-configuring-a-module)
@@ -329,7 +329,7 @@ Don't forget to remove the copied database dump!
 
     rm backup-2018-03-18T02-16-15.mysql.gz
 
-### 6 - [Run BISE]
+### 6 - Run BISE
 
 Let's wrap everything up. The easiest way is to use `drush` via lando and rebuild the cache.
 
