@@ -413,9 +413,9 @@ If there is no change in the sturcture of database, there is no need of updating
 After this, rebuid the cache by
 
     lando drush cr
-    
+
 Check your local site and see that it's working. 
-    
+​    
 
 ## How to Develop BISE
 
@@ -448,11 +448,11 @@ Now you have a copy of the branch `dev` and you can make all the modifications y
 #### 2. Commit the changes
 
 When you finish a modification, you need to tell what you did. Each contribution should be contained. For example:
-    - Add a file that didn't exist before 
-    - update a piece of code in one or several places, but all related to the same function
+​    - Add a file that didn't exist before 
+​    - update a piece of code in one or several places, but all related to the same function
 
 For this example, you will add your name to the list of contributors.
-    
+​    
    1. Open the file: contrib.md
    2. Add your name following the format in the file
    3. Save your modifications by git add and git commit as shown below:
@@ -487,7 +487,7 @@ and if you go to the NEUBIAS/bise, you should see:
 
 ```sh
 git branch -d YOUR-BRANCH
-``` 
+```
 
 
 ### Overview of the development
@@ -957,7 +957,7 @@ https://qiita.com/tarr1124/items/d807887418671adbc46f
 
 #### Troubleshooting merging
 
-- SOmetimes, a conflict happens during the merge from `dev` to `master` with `composer.lock`. One frequent reason is the conflict in the hash-code of the installed packages. To resolve this, [read and follow the fix protocol here](https://blog.theodo.fr/2013/03/resolving-composer-merge-conflicts/).  
+- SOmetimes, a conflict happens during the merge from `dev` to `master` with `composer.lock`. One frequent reason is the conflict in the hash-code of the installed packages. To resolve this, [read and follow the fix protocol here](https://blog.theodo.fr/2013/03/resolving-composer-merge-conflicts/).   
 
 ### Pulling from OHV.net
 
@@ -985,3 +985,12 @@ or to sync local database to the remote site.
 For setting this up, follow instructions in the page below.
 
 <https://github.com/drush-ops/drush/blob/master/examples/example.site.yml>
+
+
+
+## Syncing Taxonomy term cofiguration
+
+see this document: [Structure Syncing Taxonomy Terms](StructureSync.md)
+
+
+
