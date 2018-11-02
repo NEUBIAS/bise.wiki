@@ -1,7 +1,18 @@
-# What is Edam Bio Imaging for BISE?
-Edam Bio imaging is used to defined the constrained and hirearchical vocabulary used in BISE for Operation (Function) and Topics, as described in BISE CORE ontology http://visualdataweb.de/webvowl/#iri=https://raw.githubusercontent.com/NeuBIAS/bise-core-ontology/master/owl-ontology/bise-core-ontology-v1.owl . 
-Edam bio imaging is accessible and editable on  http://purl.bioontology.org/ontology/EDAM-BIOIMAGING (consultation) and on webprotege (suggestions for editions) https://webprotege.stanford.edu/#projects/2ce704bf-83ed-4d2e-985f-84c4841fac71/edit/Classes 
-Operation class and Topic class are then reflected on Taxonomy called EDAM-Bioimaging-Topic and EDAM-Bioimaging-Operation. EDAM-Bioimaging-Format and  EDAM-Bioimaging-Data are not used yet in BISE core ontology. Matus Kalas is leading the update of EDAM Bioimaging ontology, which is an extension of EDAM ontology used in Bio.tools.
+#  BISE and EDAM Bioimaging
+We deal with a wide variety of concepts and corresponding words in bioimage analysis. As BISE is intended to be a dictionary for bioimage analysis resources, use of terms and their definition should be shared within the community. Otherwise, we will likely to end up in many mis-understandings by each other, that lowers the usability of BISE itself. Occurence of such misunderstandings can be much higher in the interdiciplicary field where we use terms from computer science, biophysics, optics, machine regulations, biology and medicne.  
+
+To avoid the confusion in the usage of terms, we rely on the systematic and controlled naming of concepts we used- ontology. 
+
+[EDAM is a comprehensive ontology](https://github.com/edamontology/edamontology) of well-established, familiar concepts that are prevalent within bioinformatics and computational biology, including types of data and data identifiers, data formats, operations and topics. EDAM provides a set of concepts with preferred terms and synonyms, definitions, and other information - organised into a simple and intuitive hierarchy for convenient use.
+
+Edam Bioimaging is a part of EDAM Ontology project launched as a collaboration with the BISE project, and used for defining the vocabulary used in BISE in a hirearchical manner. Two major classes of  Operation (Function) and Topics, as described in [BISE CORE ontology](http://visualdataweb.de/webvowl/#iri=https://raw.githubusercontent.com/NeuBIAS/bise-core-ontology/master/owl-ontology/bise-core-ontology-v1.owl) . 
+
+Edam Bioimaging is accessible and editable on  [Bioontology.org](http://purl.bioontology.org/ontology/EDAM-BIOIMAGING) (consultation) and on [webprotege](https://webprotege.stanford.edu/#projects/2ce704bf-83ed-4d2e-985f-84c4841fac71/edit/Classes) (suggestions for editions). These two sites have different roles: BioOntology site is for browsing the ontology, and WebProtege site is for adding new terms and to suggest updates of existing terms.
+
+
+Operation class and Topic class are then reflected on Taxonomy called EDAM-Bioimaging-Topic and EDAM-Bioimaging-Operation. EDAM-Bioimaging-Format and  EDAM-Bioimaging-Data are not used yet in BISE core ontology. 
+
+Matus Kalas is leading the update of EDAM Bioimaging ontology, which is an extension of EDAM ontology used in Bio.tools.
 
 # Downstream process (update BISE)
 
