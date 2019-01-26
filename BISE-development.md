@@ -88,8 +88,8 @@ Github is a online repository that has version control. This allows that many pe
 
 #### Repository structure
 
-Code in Github is separated in `branches`. Two branches are speciall:
-  - `Master`: This is the production code and the version running in the server.
+Code in Github is separated in `branches`. Two branches are special:
+  - `Master`: This is the production code and the version running on the server.
   - `Dev`: This is a development branch. This is the version where tests are made and the contributions are tested. We will come to the actual usages later in the "Actual Development" section. 
 
 #### Cloning your Repository
