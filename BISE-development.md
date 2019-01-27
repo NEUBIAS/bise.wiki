@@ -30,7 +30,7 @@ Status: Draft
    * [Workflow 1: Installing new modules](#workflow-1-installing-new-modules)
    * [Workflow 2: Configuring a Module](#workflow-2-configuring-a-module)
    * [Workflow 3: Configuring in General](#workflow-3-configuring-in-general)
-    * [Workflow 4: pushing to Github and issueing a pull request](#workflow-4-pushing-to-github-and-issueing-a-pull-request)
+    * [Workflow 4: pushing to Github and issuing a pull request](#workflow-4-pushing-to-github-and-issueing-a-pull-request)
 * [Development: Custom Modules](#development-custom-modules)
 * [Development: Custom Theme "Bise"](#development-custom-theme-bise)
 * [Administration](#administration)
@@ -48,13 +48,13 @@ By the end of this tutorial, you should be able to contribute to Bise and have y
 
 ### 1 - Installing LANDO
 
-Here is the step by step instruction for runnning an instance of biii.eu locally in your machine for development.
+Here is the step by step instruction for running an instance of biii.eu locally in your machine for development.
 
 Follow the instruction below and install Lando.
 
 <https://docs.devwithlando.io/installation/installing.html>
 
-Lando manages docker containers and sets up the developing enivronment in your local machine.
+Lando manages docker containers and sets up the developing environment in your local machine.
 
 **Mind that LANDO installation also asks to install Docker and Git. Accept both suggestions.**
 
@@ -62,11 +62,11 @@ Lando manages docker containers and sets up the developing enivronment in your l
 
 We use LANDO for all people developing biii.eu have exactly the same server environment. LANDO is a utility software to manage Docker containers. Docker is a software that allows you to have an isolated system running in your machine (for example Linux in your MacOSX or Windows machine). As the setup of this isolated system (called "container") can be defined explicitly and shared via Docker, we share exactly same environment with other people. LANDO specifically manages setups for web apps such as Drupal, and you do not need to worry about more detailed setups required if it was only with Docker.
 
-It's possible to Develop biii.eu without Lando, but this then needs more installations such as AMP stack, composer and drush installation, setting up the right PHP version and so on... so you better avoid such condiguration burden and just go straight to install LANDO.
+It's possible to Develop biii.eu without Lando, but this then needs more installations such as AMP stack, composer and drush installation, setting up the right PHP version and so on... so you better avoid such configuration burden and just go straight to install LANDO.
 
 ### 2 - Getting the source codes
 
-The main development hub is our github repository - this is where all the source code is kept:
+The main development hub is our GitHub repository - this is where all the source code is kept:
 
 <https://github.com/neubias/bise>
 
@@ -148,7 +148,7 @@ It should then say that there is no change. Now, let's launch the container.
     lando start
 ```
 
-It takes several minutes initially to prepare servers and databases, as docker images are pulled from several places. Lando manages these perparations and start them individually. Below is the stdout in my case.  
+It takes several minutes initially to prepare servers and databases, as docker images are pulled from several places. Lando manages these preparations and start them individually. Below is the stdout in my case.  
 
 ![](fig/lando-start.png)
 
@@ -161,7 +161,7 @@ At the moment, accessing this URL does not show anything. We need to install PHP
 
 #### Installation of PHP modules using composer
 
-We use a commandline tool `composer` to install many Drupal core and module files. `composer` is a dependency manager for PHP programs (if you know Java, it's like maven). Recipe for this dependency is written in `composer.json`, the file you see in the app root. Let's resove the dependency (again, if you know Java, `composer.json` is like `pom.xml` in Java).
+We use a command line tool `composer` to install many Drupal core and module files. `composer` is a dependency manager for PHP programs (if you know Java, it's like maven). Recipe for this dependency is written in `composer.json`, the file you see in the app root. Let's resolve the dependency (again, if you know Java, `composer.json` is like `pom.xml` in Java).
 
 ```sh
     lando composer install
@@ -215,7 +215,7 @@ To provide database credentials, you need to create two files.
 - settings.local.php : uses the environment variables defined in `.env` and connects drupal to it's database.
 
 
-To provide database credentials, you need to have a setting file `settings.local.php` where you edit and add credentials to access database. This file is listed in `.gitignore` and not tracked by git because this file is for storing sensitive information that you do not want to expose it to the world, and also alows to have local settings that are different depending on each machine. For example, we need more tools for development but these tools are not required in the production site. These additional tools can be enabled in `settings.local.php`.  
+To provide database credentials, you need to have a setting file `settings.local.php` where you edit and add credentials to access database. This file is listed in `.gitignore` and not tracked by git because this file is for storing sensitive information that you do not want to expose it to the world, and also allows to have local settings that are different depending on each machine. For example, we need more tools for development but these tools are not required in the production site. These additional tools can be enabled in `settings.local.php`.  
 
 
 #### env file
@@ -250,7 +250,7 @@ This database credentials are not sensitive at all and also common to you all, i
 
 Since we all are using lando, access credentials to database is actually the same. You can use the setting file off the shelf.
 
-TO add `settings.local.php`, change your directry first
+TO add `settings.local.php`, change your directory first
 ```sh
     cd web/sites/default
 ```
@@ -347,11 +347,11 @@ Let's wrap everything up. The easiest way is to use `drush` via lando and rebuil
 
     lando drush cache-rebuild
 
-This cache rebuilding command is the same as in its abbrebiated form:
+This cache rebuilding command is the same as in its abbreviated form:
 
     lando drush cr
 
-Run this command to rebuild cache, and many problems will be solved just by this. Cache-rebuilding is a very powerful command to realign the site and the database, which may occur during development, which then ends up in non-respoding site. If you encounter such a trouble, you might want to use this command.
+Run this command to rebuild cache, and many problems will be solved just by this. Cache-rebuilding is a very powerful command to realign the site and the database, which may occur during development, which then ends up in non-responding site. If you encounter such a trouble, you might want to use this command.
 
 #### Check that it's running
 
@@ -361,7 +361,7 @@ Now, access
 
 Using your browser. You should see your clone running locally.
 
-Please laso confirm that nothing has been changed in terms of Git tracking.
+Please also confirm that nothing has been changed in terms of Git tracking.
 
 ```sh
 	miura:bisefork miura$ git status
@@ -373,7 +373,7 @@ Please laso confirm that nothing has been changed in terms of Git tracking.
 
 ### 7 - Import BISE configurations from files to the database
 
-After confirming that your local biii.eu is running, let's import configuration files. As the configuration of the web site imported from the production site is based on the `master` branch and lagged behind form the `dev` branch, it's always important to update the configuration to the latesd `dev` state. All these configrations are sotred as text files (.yml files) under `web/sites/config/sync/`. These configrations written in .yml files should be imported to the database, so that biii.eu becomes in `dev` state.
+After confirming that your local biii.eu is running, let's import configuration files. As the configuration of the web site imported from the production site is based on the `master` branch and lagged behind from the `dev` branch, it's always important to update the configuration to the latest `dev` state. All these configurations are stored as text files (.yml files) under `web/sites/config/sync/`. These configurations written in .yml files should be imported to the database, so that biii.eu becomes in `dev` state.
 
 ```
 git checkout dev
@@ -398,7 +398,7 @@ miura:bisefork miura$ lando drush config-import
  Import the listed configuration changes? (yes/no) [yes]:
 ```
 
-You will see a table listing required creation, updating and deletion of condigurations. Just type yes and return.
+You will see a table listing required creation, updating and deletion of configurations. Just type yes and return.
 
 ```sh
 > yes
@@ -416,13 +416,13 @@ You will see a table listing required creation, updating and deletion of condigu
 
 After importing configurations, your local biii.eu is in the `dev` state, the latest condition.
 
-Let's then try updating the databse
+Let's then try updating the database
 
     lando drush updatedb
 
-If there is no change in the sturcture of database, there is no need of updating but if there is, then follow the instruction in the console and update the database. 
+If there is no change in the structure of database, there is no need of updating but if there is, then follow the instruction in the console and update the database. 
 
-After this, rebuid the cache by
+After this, rebuild the cache by
 
     lando drush cr
 
@@ -431,9 +431,9 @@ Check your local site and see that it's working.
 
 ## How to Develop BISE
 
-When you develop, please be sure to use `git` to track your changes and contibute via pull request - details are described in **Github Workflow** section below. 
+When you develop, please be sure to use `git` to track your changes and contribute via pull request - details are described in **Github Workflow** section below. 
 
-It's important to know that there are two types of development: **codes** and **configurations**. Especially for configuration development, the changes you add to BISE happens only in the database so there is a procesure of exporting changes from the database to configuration files, which then can be tracked by Git (see more details in "Overview of Development" section). 
+It's important to know that there are two types of development: **codes** and **configurations**. Especially for configuration development, the changes you add to BISE happens only in the database so there is a procedure of exporting changes from the database to configuration files, which then can be tracked by Git (see more details in "Overview of Development" section). 
 
 
 In case of doubt, ask us. We are here to help =)
@@ -441,7 +441,7 @@ You can also post a suggestion as a [Issue](https://github.com/NeuBIAS/bise/issu
 
 ### Github workflow
 
-Github provides a great visualization of the workflow of develomnent:
+Github provides a great visualization of the workflow of development:
 
 https://guides.github.com/introduction/flow/
 
@@ -492,7 +492,7 @@ and if you go to the NEUBIAS/bise, you should see:
 
 ![](images/pull-request-3.PNG)
 
- 6. Great! Now we now you did something!
+ 6. Great! Now we know you did something!
 
 
 7. After the pull-request being accepted, it will be erased from the server. You may delete your local branch now.
@@ -506,12 +506,12 @@ git branch -d YOUR-BRANCH
 
 ![](fig/BISE2developmentScheme_20180315b.png)
 
-The above figure is the scheme of development process. In the middle of the top row is the Github repository (NEUBIAS/bise). Forked repository is not shown in above, but from that forked repo in Github, clone the repository to your local machine ("Local" at the left). Changes are pushed to your own forked-repo in Github (<your username>/bise), and a pull request to the upstream (NEUBIAS/bise) is issued. Accepted changes will be later pulled from OVH server where the prodiction site is running (biii.eu).
+The above figure is the scheme of development process. In the middle of the top row is the Github repository (NEUBIAS/bise). Forked repository is not shown in above, but from that forked repo in Github, clone the repository to your local machine ("Local" at the left). Changes are pushed to your own forked-repo in Github (<your username>/bise), and a pull request to the upstream (NEUBIAS/bise) is issued. Accepted changes will be later pulled from OVH server where the production site is running (biii.eu).
 
 For any development, please commit your changes in the `dev` branch and push to your origin and then issue a pull request to the upstream (NEUBIAS/bise). The status of `dev` branch is running in test.biii.eu. The production site (biii.eu) is always at the state of `master` branch.
 
 
-As a rule, you first test your modifications locally and just after sucessfull testing, you submit your modifications as a `pull request`.
+As a rule, you first test your modifications locally and just after successful testing, you submit your modifications as a `pull request`.
 
 
 There are 3 different types of development.
@@ -526,13 +526,13 @@ For these changes, please first do it in your local machine and test. If it work
 
 **Configurations**
 
-- Adding / Removing / Editing blocks, fileds, views
+- Adding / Removing / Editing blocks, fields, views
 
-Please first try these changes in your local machine. These chages are initially stored only in the databse. Please first export those changes in your local machine using `druch config-export`. Then commit the changes in the `dev` branch and push to the Github.
+Please first try these changes in your local machine. These changes are initially stored only in the database. Please first export those changes in your local machine using `drush config-export`. Then commit the changes in the `dev` branch and push to the Github.
 
 **Contents**
 
-- Adding / Editing new entries (software, teacihng material, image data pages).
+- Adding / Editing new entries (software, teaching material, image data pages).
 - Adding taxonomy terms
 
 For these changes, please do them directly in the production site using GUI, as we do not keep these contents as files, not being tracked by Git. Additions and edits of contents are kept only in the database.  
@@ -542,7 +542,7 @@ For these changes, please do them directly in the production site using GUI, as 
 
 Once you become successful in running biii.eu in your local machine, you can then start developing your site. In this small section, we explain the routine procedure to keep your local repo in sync to the Github repo (NEUBIAS/bise) so that your contribution can be made on top of the latest status of biii.eu development.
 
-[This needs to be done only onece] To track changes in the Github neubias/bise (contributions by others!), you need to add neubias/bise as a remote repository in addition to your current `origin`.
+[This needs to be done only once] To track changes in the Github neubias/bise (contributions by others!), you need to add neubias/bise as a remote repository in addition to your current `origin`.
 
     git remote add upstream https://github.com/NeuBIAS/bise.git
 
@@ -576,7 +576,7 @@ to rebuild cache, then
 
 After adding your changes and commit those changes, pull the `upstream` again.
 
-    git pull upstram dev
+    git pull upstream dev
 
 Then
 
@@ -629,9 +629,9 @@ Composer is a general tool for PHP programming. The video in the following page 
 
 - ***Do not edit content in your local biii.eu*** - if you want to edit contents, please only do it in the production site. Your edit in your local will never become reflected in the production site, and will be overwritten / disappear next time when you import database dump.
 - ***Use composer to install new modules.*** Otherwise, your contribution will not be reflected in composer.json and will not make any changes in the Github. Your efforts will be in vain.
-- ***Export your changes in configurations.*** Please use `lando drush config-export` everytime when you add / modify features such as Views, Blocks and so on. These changes are only stored in database, and only by exporting those changes as files, your contribution can be pushed to the Github.
+- ***Export your changes in configurations.*** Please use `lando drush config-export` every time when you add / modify features such as Views, Blocks and so on. These changes are only stored in database, and only by exporting those changes as files, your contribution can be pushed to the Github.
 - ***Make changes only in `dev` branch.*** `master` is reserved only for the production site. When you push and pull request, do all these actions in the `dev` branch.
-- ***Commit incrementally to track evey additions.*** For every addition of one modules, a set of changes for the improvement of a feature, please `git commit` everytime. It will then become easier to cherry-pick specific contiributions, or to fix.
+- ***Commit incrementally to track every additions.*** For every addition of one modules, a set of changes for the improvement of a feature, please `git commit` every time. It will then become easier to cherry-pick specific contributions, or to fix.
 - **Avoid editing core and module PHP files.** If you want to change the theme design (such as pages, views, blocks and so on), please add those changes by overriding Zircon's twig template files or CSS.
 - ***Only administrators have access to OVH.net*** Only admins can
    - merge `dev` branch to the `master` branch
@@ -639,15 +639,15 @@ Composer is a general tool for PHP programming. The video in the following page 
 
 ### A MUST before doing anything
 
-Befor start touching anything, you need to be up-to-date with others:
+Before start touching anything, you need to be up-to-date with others:
 
 (1) Keep current configuration as files.
 
-Make sure that configuration files are up-to-date. For this check if there is any differece between configuration in database and in configuration files.
+Make sure that configuration files are up-to-date. For this check if there is any difference between configuration in database and in configuration files.
 
     lando drush config:status
 
-If you were tidy last time when you worked, then there should be nothing to be exported. I If you see any difference, and you know that what you see in your local biii.indo is the latest state, do
+If you were tidy last time when you worked, then there should be nothing to be exported. I If you see any difference, and you know that what you see in your local biii.info is the latest state, do
 
     lando drush config-export
 
@@ -657,7 +657,7 @@ If you see some files created and/or updated, `git add .` and `git commit`!
 
     git pull upstream dev
 
-If someone contributed to the main github repo (<https://github.com/NEUBIAS/bise>), you better work on top of those upgrades. If there is nothing updated, then you do not need to do next steps and start your development.
+If someone contributed to the main GitHub repo (<https://github.com/NEUBIAS/bise>), you better work on top of those upgrades. If there is nothing updated, then you do not need to do next steps and start your development.
 
 (3)
 
@@ -773,7 +773,7 @@ The module added in the workflow 1 needs to be activated. Let's your local biii.
 
     lando info
 
-Acitvate the module: In the administrator menu, click "Extend". All modules that were added are listed in this page. Find the module that you installed. As a continuation of the workflow 1, we take the example of `popular_tags`. Ticking the left side checkbox will activate the module.
+Activate the module: In the administrator menu, click "Extend". All modules that were added are listed in this page. Find the module that you installed. As a continuation of the workflow 1, we take the example of `popular_tags`. Ticking the left side checkbox will activate the module.
 
 ![](fig/populartags-activate.png)
 
@@ -822,7 +822,7 @@ miura:bisefork miura$ git commit -m "activated popular_tags module"
 
 ### Workflow 3: Configuring in General
 
-Any other configuration changes, not limited to the module enabling / disabling, can be exported as changes in configuration files. As an example, I made some changes in the View settings for "Most viewed" ("Trending" is the machine name). After being satisfied with changes, go back to the termina, export the configuration and commit the changes. in below, `lando drush cex` is an abbrebiated command of `lando drush config-export`.
+Any other configuration changes, not limited to the module enabling / disabling, can be exported as changes in configuration files. As an example, I made some changes in the View settings for "Most viewed" ("Trending" is the machine name). After being satisfied with changes, go back to the terminal, export the configuration and commit the changes. in below, `lando drush cex` is an abbreviated command of `lando drush config-export`.
 
 ```sh
 miura:bisefork miura$ lando drush cex
@@ -865,7 +865,7 @@ Here is an example of adding new view, listing all contents. `lando drush config
 In such a way, addition / modifications in styles and pages can be saved as a text file and pushed to the Github.
 
 
-### Workflow 4: pushing to Github and issueing a pull request
+### Workflow 4: pushing to GitHub and issuing a pull request
 
     git push origin dev
 
@@ -873,15 +873,15 @@ Origin is the repository in your user account. After pushing, visit the reposito
 
 `https://github.com/<your user name>/bise`
 
-In your github repo, find the "pull request" button at the right side.
+In your GitHub repo, find the "pull request" button at the right side.
 
 ![](fig/pullrequest.png)
 
-Click the button, and you will be in a new page for condiguring the pull request (see below).
+Click the button, and you will be in a new page for configuring the pull request (see below).
 
 ![](fig/pullrequest-details.png)
 
-Becareful with from where to where, and which branch to which branch, and then click the green button "Create pull request". Then there will be text fields to summarize the request (see below).
+Be careful with from where to where, and which branch to which branch, and then click the green button "Create pull request". Then there will be text fields to summarize the request (see below).
 
 ![](fig/pullrequest-details2.png)
 
@@ -911,7 +911,7 @@ Note that if the custom module does not have any dependency on modules other tha
 ## Development: customizing the theme
 
 
-For changing layouts and designes of pages, fields and blocks, you need to override and edit twig template files and css: do not touch files under `themes/contrib/zircon` : these files should not be touched because they are managed by compser and will be overwritten when Zircon package is updated.
+For changing layouts and designs of pages, fields and blocks, you need to override and edit twig template files and css: do not touch files under `themes/contrib/zircon` : these files should not be touched because they are managed by composer and will be overwritten when Zircon package is updated.
 
 If you are thinking about modifying PHP files to change design and layouts, please stop! **Overriding of twig template files are in majority of cases does great jobs for desired changes in design and styles.**
 
@@ -953,7 +953,7 @@ Administrative tasks.
 
 ![](fig/pullrequest-thread.png)
 
-Admins are recomended to test the requested pull locally, then if it works, merge (if changes are small things like addition of a new extension (module), I think you don't really need to). To test the requested pull before merging, consult the page below.
+Admins are recommended to test the requested pull locally, then if it works, merge (if changes are small things like addition of a new extension (module), I think you don't really need to). To test the requested pull before merging, consult the page below.
 
 <https://help.github.com/articles/checking-out-pull-requests-locally/>
 
@@ -969,7 +969,7 @@ https://qiita.com/tarr1124/items/d807887418671adbc46f
 
 #### Troubleshooting merging
 
-- SOmetimes, a conflict happens during the merge from `dev` to `master` with `composer.lock`. One frequent reason is the conflict in the hash-code of the installed packages. To resolve this, [read and follow the fix protocol here](https://blog.theodo.fr/2013/03/resolving-composer-merge-conflicts/).   
+- Sometimes, a conflict happens during the merge from `dev` to `master` with `composer.lock`. One frequent reason is the conflict in the hash-code of the installed packages. To resolve this, [read and follow the fix protocol here](https://blog.theodo.fr/2013/03/resolving-composer-merge-conflicts/).   
 
 ### Pulling from OHV.net
 
@@ -1000,7 +1000,7 @@ For setting this up, follow instructions in the page below.
 
 
 
-## Syncing Taxonomy term cofiguration
+## Syncing Taxonomy term configuration
 
 see this document: [Structure Syncing Taxonomy Terms](StructureSync.md)
 
