@@ -56,7 +56,9 @@ Follow the instruction below and install Lando.
 
 Lando manages docker containers and sets up the developing environment in your local machine.
 
-**Mind that LANDO installation also asks to install Docker and Git. Accept both suggestions.**
+**Mind that LANDO installation also asks to install Docker and Git. Accept both suggestions.
+If you already have Docker and Git, it is recommended to use the lando bundled ones. In case something went wrong with the communication with Docker and LANDO at later stage, come back to this step, try to uninstall and reinstall Docker separately. 
+**
 
 #### Important: why do we use LANDO?
 
