@@ -103,20 +103,17 @@ Code in Github is separated in `branches`. Two branches are special:
 Navigate to the folder you want to keep the files and type:
 
   ```sh
-  $ git clone https://github.com/yourgithubaccountname/bise.git
-// where yourgithubaccountname is your GitHub name as displayed in your fork 
-// wait for the cloning is done
-  $ cd bise
-  $ git remote add upstream https://github.com/NeuBIAS/bise.git
-
-  $ git fetch upstream
-// this will copy the upstream code to your local git folder
-  $ git checkout -b yourgithubaccountname/bise
-// this will create and switch to your own fork 
-  $ git status 
-// this should say your are on your own branch and show no change.
-
+  $ git clone https://github.com/<your username>/bise.git
   ```
+
+Wait for the cloning is done, then go to the local repository and check its status:
+
+  ```sh
+  $ cd bise
+  $ git status 
+  ```
+
+this should say your are on your own branch and show no change.
 
 ### 3 - Setting Up the Local Server
 
