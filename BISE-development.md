@@ -137,7 +137,7 @@ UI asks you the following:
 This is exactly same as the configuration in .lando.yml, and we do `lando init` just to log the location of this app in ~/.lando/ . So just to confirm that no changes have been made
 ```sh
     git status
-    git pull upstream dev
+    git pull
 ```
 
 It should then say that there is no change. Now, let's launch the container.
