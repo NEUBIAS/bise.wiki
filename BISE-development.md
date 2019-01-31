@@ -1,7 +1,9 @@
 # Instructions for biii.eu Development
 
-Date: 20180320 (updated 20181028)  
 Status: Draft
+Date: 20180320 
+updated: 20181028 
+revised: 20180131
 
 ## Table of Contents  
 
@@ -37,30 +39,28 @@ Status: Draft
 
 ## Outline of the development
 
-There are 3 different types of development.
+There are 3 different types of development: contents, configurations, code. 
 
-**Codes**
+### 1 Contents
+
+- Adding / Editing new entries (software, teaching material, image data pages).
+- Adding taxonomy terms
+
+### 2 Configurations
+
+- Adding / Removing / Editing blocks, fields, views
+
+### 3 Codes
 
 - adding / removing modules
 - adding custom module
 - editing the theme (twig codes)
 
-For these changes, please first do it in your local machine and test. If it works successfully, please commit changes in the `dev` branch and push it to Github.
+Depending on the type of development, Please follow different instructions below:
 
-**Configurations**
+For **content** development, please do them directly in the production site [www.biii.edu](www.biii.edu) using GUI. Additions and edits of contents are directly kept in the database. 
 
-- Adding / Removing / Editing blocks, fields, views
-
-Please first try these changes in your local machine. These changes are initially stored only in the database. Please first export those changes in your local machine using `drush config-export`. Then commit the changes in the `dev` branch and push to the Github.
-
-**Contents**
-
-- Adding / Editing new entries (software, teaching material, image data pages).
-- Adding taxonomy terms
-
-For these changes, please do them directly in the production site using GUI, as we do not keep these contents as files, not being tracked by Git. Additions and edits of contents are kept only in the database. 
-
-When contributing to BISE the way to go is by using git. Git provides the structure for projects and  allows us to track changes. This means that, you are encouraged to contribute!
+For the other two types of development, the way to contributing to BISE is by using git. Git provides the structure for projects and allows us to track changes. This means that, you are encouraged to contribute! To do so, please read further to first setup and configure your local machine for development, and developments are first performed and tested locally.
 
 By the end of this tutorial, you should be able to contribute to Bise and have your system configured to do so. You should see the this tutorial in 3 parts:
   - Installing all the systems necessary to develop locally;
@@ -457,6 +457,10 @@ Check your local site and see that it's working.
 When you develop, please be sure to use `git` to track your changes and contribute via pull request - details are described in **Github Workflow** section below. 
 
 It's important to know that there are two types of development: **codes** and **configurations**. Especially for configuration development, the changes you add to BISE happens only in the database so there is a procedure of exporting changes from the database to configuration files, which then can be tracked by Git (see more details in "Overview of Development" section). 
+
+**configurations**: Please first try these changes in your local machine. These changes are initially stored only in the database. Please first export those changes in your local machine using `drush config-export`. Then commit the changes in the `dev` branch and push to the Github.
+
+**codes**: For these changes, please first do it in your local machine and test. If it works successfully, please commit changes in the `dev` branch and push it to Github.
 
 
 In case of doubt, ask us. We are here to help =)
