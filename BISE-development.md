@@ -1,9 +1,14 @@
 # Instructions for biii.eu Development
 
 Status: Draft
-Date: 20180320 
-updated: 20181028 
-revised: 20180131
+
+Created date: 20180320 
+
+Updated date: 20181028 
+
+Revised date: 20180131
+
+***
 
 ## Table of Contents  
 
@@ -36,6 +41,7 @@ revised: 20180131
 * [Development: Custom Modules](#development-custom-modules)
 * [Development: Custom Theme "Bise"](#development-custom-theme-bise)
 * [Administration](#administration)
+* [Express manual](#express-manual)
 
 ## Outline of the development
 
@@ -60,7 +66,7 @@ Depending on the type of development, Please follow different instructions below
 
 For **content** development, please do them directly in the production site [www.biii.edu](www.biii.edu) using GUI. Additions and edits of contents are directly kept in the database. 
 
-For the other two types of development, the way to contributing to BISE is by using git. Git provides the structure for projects and allows us to track changes. This means that, you are encouraged to contribute! To do so, please read further to first setup and configure your local machine for development, and developments are first performed and tested locally.
+For the other two types of development, the way to contributing to BISE is by using git. Git provides the structure for projects and allows us to track changes. This means that, you are encouraged to contribute! To do so, please read further to first setup and configure your local machine for development, and developments are first performed and tested locally. For experts, you could also jump directly to the [**express manual**](#express-manual) section.
 
 By the end of this tutorial, you should be able to contribute to Bise and have your system configured to do so. You should see the this tutorial in 3 parts:
   - Installing all the systems necessary to develop locally;
@@ -193,6 +199,12 @@ We use a command line tool `composer` to install many Drupal core and module fil
 Installation process takes several minutes. The figure below is showing about top 1/3 of stdout.
 
 ![](fig/composer-install.png)
+
+Afterwards, we will update it:
+
+```sh
+    lando composer update
+```
 
 #### more
 
@@ -1011,4 +1023,86 @@ For setting this up, follow instructions in the page below.
 see this document: [Structure Syncing Taxonomy Terms](StructureSync.md)
 
 
+## Express manual
 
+**1. Install Lando**
+
+<https://docs.devwithlando.io/installation/installing.html>
+
+Lando manages docker containers and sets up the developing environment in your local machine.
+
+**Mind that LANDO installation also asks to install Docker and Git. Accept both suggestions.**
+
+**2. Fork and Clone the BISE repository**
+
+Navigate to the folder you want to keep the files and type:
+
+  ```sh
+  $ git clone https://github.com/<your username>/bise.git
+  ```
+
+Wait for the cloning is done, then go to the local repository and check its status:
+
+  ```sh
+  $ cd bise
+  $ git status 
+  ```
+
+this should say your are on your own branch and show no change.
+
+**3. Setting Up the Local Server**
+
+- Requirements: Local copy (clone) of the NEUBIAS/BISE repository, in the `dev` branch.
+
+3.1 Initialize and Starting lando    
+
+Let's initiallize lando.
+
+```sh
+    lando init
+```
+
+UI asks you the following:
+
+- receipe > choose 'drupal8'
+- webroot > type in 'web'
+- call this app > 'bisescratch'
+
+This is exactly same as the configuration in .lando.yml, and we do `lando init` just to log the location of this app in ~/.lando/ . So just to confirm that no changes have been made
+```sh
+    git status
+    git pull
+```
+
+It should then say that there is no change. Now, let's launch the container.
+```sh
+    lando start
+```
+
+It takes several minutes initially to prepare servers and databases, as docker images are pulled from several places. Lando manages these preparations and start them individually. Below is the stdout in my case.  
+
+![](fig/lando-start.png)
+
+At the bottom of the image below, several URLs are show in green. These are the URL to access from your browser to see locally running biii.eu. For example
+
+<http://bisescratch.lndo.site>
+
+At the moment, accessing this URL does not show anything. We need to install PHP modules by downloading them to have those files in your local BISE.
+
+**4. Installation of PHP modules using composer**
+
+We use a command line tool `composer` to install many Drupal core and module files. 
+
+```sh
+    lando composer install
+```
+
+Installation process takes several minutes. The figure below is showing about top 1/3 of stdout.
+
+![](fig/composer-install.png)
+
+Afterwards, we will update it:
+
+```sh
+    lando composer update
+```
