@@ -37,6 +37,29 @@ Status: Draft
 
 ## Outline of the development
 
+There are 3 different types of development.
+
+**Codes**
+
+- adding / removing modules
+- adding custom module
+- editing the theme (twig codes)
+
+For these changes, please first do it in your local machine and test. If it works successfully, please commit changes in the `dev` branch and push it to Github.
+
+**Configurations**
+
+- Adding / Removing / Editing blocks, fields, views
+
+Please first try these changes in your local machine. These changes are initially stored only in the database. Please first export those changes in your local machine using `drush config-export`. Then commit the changes in the `dev` branch and push to the Github.
+
+**Contents**
+
+- Adding / Editing new entries (software, teaching material, image data pages).
+- Adding taxonomy terms
+
+For these changes, please do them directly in the production site using GUI, as we do not keep these contents as files, not being tracked by Git. Additions and edits of contents are kept only in the database. 
+
 When contributing to BISE the way to go is by using git. Git provides the structure for projects and  allows us to track changes. This means that, you are encouraged to contribute!
 
 By the end of this tutorial, you should be able to contribute to Bise and have your system configured to do so. You should see the this tutorial in 3 parts:
@@ -514,28 +537,7 @@ For any development, please commit your changes in the `dev` branch and push to 
 As a rule, you first test your modifications locally and just after successful testing, you submit your modifications as a `pull request`.
 
 
-There are 3 different types of development.
-
-**Codes**
-
-- adding / removing modules
-- adding custom module
-- editing the theme (twig codes)
-
-For these changes, please first do it in your local machine and test. If it works successfully, please commit changes in the `dev` branch and push it to Github.
-
-**Configurations**
-
-- Adding / Removing / Editing blocks, fields, views
-
-Please first try these changes in your local machine. These changes are initially stored only in the database. Please first export those changes in your local machine using `drush config-export`. Then commit the changes in the `dev` branch and push to the Github.
-
-**Contents**
-
-- Adding / Editing new entries (software, teaching material, image data pages).
-- Adding taxonomy terms
-
-For these changes, please do them directly in the production site using GUI, as we do not keep these contents as files, not being tracked by Git. Additions and edits of contents are kept only in the database.  
+ 
 
 
 ### Updating the Site (routine procedure!)
