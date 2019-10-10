@@ -4,9 +4,9 @@ Status: Draft
 
 Created date: 20180320 
 
-Updated date: 20181028 
+Updated date: 20191010 
 
-Revised date: 20180131
+Revised date: 20191010
 
 ***
 
@@ -64,7 +64,7 @@ There are 3 different types of development: contents, configurations, code.
 
 Depending on the type of development, Please follow different instructions below:
 
-For **content** development, please do them directly in the production site [www.biii.edu](www.biii.edu) using GUI. Additions and edits of contents are directly kept in the database. 
+For **content** development, please do them directly in the production site [www.biii.eu](www.biii.eu) using GUI. Additions and edits of contents are directly kept in the database. 
 
 For the other two types of development, the way to contributing to BISE is by using git. Git provides the structure for projects and allows us to track changes. This means that, you are encouraged to contribute! To do so, please read further to first setup and configure your local machine for development, and developments are first performed and tested locally. For experts, you could also jump directly to the [**express manual**](#express-manual) section.
 
