@@ -161,8 +161,8 @@ Let's initiallize lando.
 ```
 
 UI asks you the following:
-
-- receipe > choose 'drupal8'
+- From where should we get your app's codebase > chosse current working directory
+- recipe > choose 'drupal8'
 - webroot > type in 'web'
 - call this app > 'bisescratch'
 
