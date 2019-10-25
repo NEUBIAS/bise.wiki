@@ -27,7 +27,7 @@ Revised date: 20191010
   * [6 - Run BISE](#6---run-bise)
   * [7 - Import BISE configurations from files to the database](#7---import-bise-configurations-from-files-to-the-database)
 * [How to Develop](#how-to-develop-bise)
-   * [GitHub Workflow](#github-workflow)
+<!--   * [GitHub Workflow](#github-workflow)-->
    * [Overview of Development](#overview-of-the-development)
    * [Updating your local site (Routine procedure)](#updating-the-site-routine-procedure)
    * [Composer commands](#composer-commands)
@@ -494,13 +494,33 @@ As a rule, you first test your modifications locally and just after successful t
 
 Once you become successful in running biii.eu in your local machine, you can then start developing your site. In this small section, we explain the routine procedure to keep your local repo in sync to the Github repo (NEUBIAS/bise) so that your contribution can be made on top of the latest status of biii.eu development.
 
-[This needs to be done only once] To track changes in the Github neubias/bise (contributions by others!), you need to add neubias/bise as a remote repository in addition to your current `origin`.
+#### Add neubias/bise as the upstream repository [This needs to be done only once] 
+
+To track changes in the Github neubias/bise (contributions by others!), you need to add neubias/bise as a remote repository in addition to your current `origin`.
 
     git remote add upstream https://github.com/NeuBIAS/bise.git
 
 This adds neubias/bise as `upstream`.
 
-[From here, the routine procedure] To update your local repo, first check the status of your local repo
+#### Keep current configuration as files. [From here, the routine procedure] 
+
+Make sure that configuration files are up-to-date. For this check if there is any difference between configuration in database and in configuration files.
+
+```
+lando drush config:status
+```
+
+If you were tidy last time when you worked, then there should be nothing to be exported. I If you see any difference, and you know that what you see in your local biii.info is the latest state, do
+
+```
+lando drush config-export
+```
+
+If you see some files created and/or updated, `git add .` and `git commit`!
+
+#### Fetch changes in the upstream and merge remote changes to your local
+
+To update your local repo, first check the status of your local repo
 
     git status
 
@@ -508,7 +528,9 @@ If your status is clean and nothing left to commit, then (otherwise, add & commi
 
     git pull upstream dev
 
-Then if your lando is not running:
+If someone contributed to the main GitHub repo (<https://github.com/NEUBIAS/bise>), you better work on top of those upgrades. If there is nothing updated, then you do not need to do next steps and start your development.
+
+If your lando is not running:
 
     lando start
 
@@ -525,6 +547,7 @@ Be sure to run
 
 The first command updates your database (if update is required, you will be asked if you want to proceed with the updating - then say yes) and the second command rebuild the cache. 
 
+#### Import changes in configurations to your local database
 Then:
 
     lando drush config-import
@@ -604,42 +627,11 @@ Composer is a general tool for PHP programming. The video in the following page 
 
 ### A MUST before doing anything
 
-Before start touching anything, you need to be up-to-date with others:
-
-(1) Keep current configuration as files.
-
-Make sure that configuration files are up-to-date. For this check if there is any difference between configuration in database and in configuration files.
-
-    lando drush config:status
-
-If you were tidy last time when you worked, then there should be nothing to be exported. I If you see any difference, and you know that what you see in your local biii.info is the latest state, do
-
-    lando drush config-export
-
-If you see some files created and/or updated, `git add .` and `git commit`!
-
-(2) Fetch changes in the upstream and merge remote changes to your local
-
-    git pull upstream dev
-
-If someone contributed to the main GitHub repo (<https://github.com/NEUBIAS/bise>), you better work on top of those upgrades. If there is nothing updated, then you do not need to do next steps and start your development.
-
-(3)
-
-When `git pull` did some updates in your local files, do
-
-    lando composer install
-
-which will update codes and/or install new modules. After these upgrades were done, make sure to do `lando drush cr` (cache - rebuild). Then     
-
-    lando drush config-import
-
-To import changes in configurations to the database. Check `git status` finally, to be sure that your local is clean in terms of versioning.
-
+Before start touching anything, you need to be up-to-date with others, please follow the previous section [Updating the Site ](https://github.com/NeuBIAS/bise/wiki/BISE-development#updating-the-site-routine-procedure). 
 
 ### Workflow 1: Installing new modules
 
-Before doing anything, check that your git status is clean.
+First, always check that your git status is clean.
 
 ```sh
 miura:bisefork miura$ git status
@@ -1048,8 +1040,11 @@ Installation process takes several minutes. The figure below is showing about to
 
 ![](fig/composer-install.png)
 
-Afterwards, we will update it:
+Then be sure to rebuild the cache. 
 
-```sh
-    lando composer update
-```
+    lando drush cr
+
+When the rebuidling is done, reload your web browser. 
+
+Do not run command `composer update`, as this will largely diverge your local Drupal system from the one that others are using - except if you know exactly what you are doing by upadte option e.g. upgrade a specific module. 
+
