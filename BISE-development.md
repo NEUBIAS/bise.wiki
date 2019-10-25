@@ -466,80 +466,18 @@ Check your local site and see that it's working.
 
 ## How to Develop BISE
 
-When you develop, please be sure to use `git` to track your changes and contribute via pull request - details are described in **Github Workflow** section below. 
+There are two types of development: **codes** and **configurations** as it was explained in ["Overview of Development"](https://github.com/NeuBIAS/bise/wiki/BISE-development#outline-of-the-development) at the beginning of this document. We use Git and Github to track and share changes - so be sure to use `git` to record your changes. [Details are described in the **Github Workflow** document](https://github.com/NeuBIAS/bise/wiki/BISE-Github-Workflow).  
 
-It's important to know that there are two types of development: **codes** and **configurations**. Especially for configuration development, the changes you add to BISE happens only in the database so there is a procedure of exporting changes from the database to configuration files, which then can be tracked by Git (see more details in "Overview of Development" section). 
+Importantly, changes in the configuration you make is saved ONLY in the database, which cannot be shared with others easily. For this reason, these changes in the database must be exported to configuration files. These configuration files are then shared with others through Github. 
 
-**configurations**: Please first try these changes in your local machine. These changes are initially stored only in the database. Please first export those changes in your local machine using `drush config-export`. Then commit the changes in the `dev` branch and push to the Github.
+**configurations**: Please first try these changes in your local machine. These changes are initially stored only in the database. Please first export those changes in your local machine using `drush config-export`. 
 
-**codes**: For these changes, please first do it in your local machine and test. If it works successfully, please commit changes in the `dev` branch and push it to Github.
+**codes**: For these changes, please first do it in your local machine and test.
 
+In both cases, commit your successful changes in the `dev` branch and push to your Github repository, and then request a pull to the NEUBIAS/bise repository.
 
 In case of doubt, ask us. We are here to help =)
 You can also post a suggestion as a [Issue](https://github.com/NeuBIAS/bise/issues/new).
-
-### Github workflow
-
-Github provides a great visualization of the workflow of development:
-
-https://guides.github.com/introduction/flow/
-
-Now, we will see the codes and specific comments for our project:
-
-#### 1. Create a branch from DEV
-
-Unless you know what you are doing :wink:, you will create a branch from the most updated version of the code, i.e branch `dev`:
-
-```sh 
-$ git checkout -b MY-BRANCH-NAME
-```
-
-Now you have a copy of the branch `dev` and you can make all the modifications you want!
-
-#### 2. Commit the changes
-
-When you finish a modification, you need to tell what you did. Each contribution should be contained. For example:
-​    - Add a file that didn't exist before 
-​    - update a piece of code in one or several places, but all related to the same function
-
-For this example, you will add your name to the list of contributors.
-​    
-   1. Open the file: contrib.md
-   2. Add your name following the format in the file
-   3. Save your modifications by git add and git commit as shown below:
-
-```sh
-git add . 
-git commit -m "Added info about YOUR NAME"
-```
-
-4. Submit your modifications to the server. WAIT! In big projects like this, it's is common that people might have dome some work while you were doing.
-
-**Always check if someone modified something before you push. This avoids several problems.**
-
-```sh
-git remote add upstream https://github.com/neubias/bise.git
-git pull upstream dev
-git push --set-upstream origin YOUR-BRANCH
-```
-
-5. Go to the online Github repository and you should see that:
-
-![](images/pull-request-2.PNG)
-
-and if you go to the NEUBIAS/bise, you should see:
-
-![](images/pull-request-3.PNG)
-
- 6. Great! Now we know you did something!
-
-
-7. After the pull-request being accepted, it will be erased from the server. You may delete your local branch now.
-
-```sh
-git branch -d YOUR-BRANCH
-```
-
 
 ### Overview of the development
 
@@ -551,10 +489,6 @@ For any development, please commit your changes in the `dev` branch and push to 
 
 
 As a rule, you first test your modifications locally and just after successful testing, you submit your modifications as a `pull request`.
-
-
- 
-
 
 ### Updating the Site (routine procedure!)
 
@@ -574,34 +508,47 @@ If your status is clean and nothing left to commit, then (otherwise, add & commi
 
     git pull upstream dev
 
-When you see some changes with `composer.json` or `composer.lock` files, then fire-up your lando machine
+Then if your lando is not running:
 
     lando start
 
-and (please notice that your local web url e.g. [http://bisescratch.lndo.site/](http://bisescratch.lndo.site/) is now running) then
+Please check that your local web url e.g. [http://bisescratch.lndo.site/](http://bisescratch.lndo.site/) is now running, then:
 
     lando composer install
 
-It should install missing modules and updates configuration files in your local repo. Be sure to run
+This command uses `composer`, a tool that keeps the version of your php modules up-to-date. It should install missing modules and updates configuration files in your local repo. If not, it is also OK, as it means that versions of your Drupal core and modules are both in sync with the one in test.biii.eu. 
 
+Be sure to run
+
+	 lando updatedb
 	 lando drush cr
 
-to rebuild cache, then
+The first command updates your database (if update is required, you will be asked if you want to proceed with the updating - then say yes) and the second command rebuild the cache. 
+
+Then:
 
     lando drush config-import
 
-<!-- To reflect changes in the configurations. If you are not Admin, please do not push changes to the `upstream`!
+If there is any changes in the configuration, you will be asked if you want to import those changes. In general, just say "yes". Then the changes in the configuration file will become reflected in your local databse. 
 
-After adding your changes and commit those changes, pull the `upstream` again.
+When confiuration changes did happen, then you better rebuild the cache. 
 
-    git pull upstream dev
+    lando drush cr
 
-Then
+Reload the site in the web browser, and then your local biii is in the latest state. 
 
-    git push origin dev
 
-To push your changes to your forked repo in the Github.  
--->
+<!-- To reflect changes in the configurations. If you are not Admin, please do not push changes to the `upstream`-->
+
+<!-- After adding your changes and commit those changes, pull the `upstream` again just be ready if there is any changes occurred in the upstream during you are working in your local machine. -->
+
+<!--    git pull upstream dev-->
+
+<!--Then-->
+
+<!--    git push origin dev-->
+
+<!--To push your changes to your forked repo in the Github.  -->
 
 ### composer commands
 
