@@ -1,5 +1,9 @@
 # Github workflow
 
+Contributed by Victor Caldas
+
+
+
 Github provides a great visualization of the workflow of development:
 
 https://guides.github.com/introduction/flow/
