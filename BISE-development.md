@@ -490,17 +490,29 @@ For any development, please commit your changes in the `dev` branch and push to 
 
 As a rule, you first test your modifications locally and just after successful testing, you submit your modifications as a `pull request`.
 
-### Updating the Site (routine procedure!)
-
-Once you become successful in running biii.eu in your local machine, you can then start developing your site. In this small section, we explain the routine procedure to keep your local repo in sync to the Github repo (NEUBIAS/bise) so that your contribution can be made on top of the latest status of biii.eu development.
-
-#### Add neubias/bise as the upstream repository [This needs to be done only once] 
+### Add neubias/bise as the upstream repository [This needs to be done only once] 
 
 To track changes in the Github neubias/bise (contributions by others!), you need to add neubias/bise as a remote repository in addition to your current `origin`.
 
     git remote add upstream https://github.com/NeuBIAS/bise.git
 
 This adds neubias/bise as `upstream`.
+
+### Updating the Site (routine procedure!)
+
+Once you become successful in running biii.eu in your local machine, you can then start developing your site. In this small section, we explain the routine procedure to keep your local repo in sync to the Github repo (NEUBIAS/bise) so that your contribution can be made on top of the latest status of biii.eu development.
+
+Following is the recommended sequence of command whenever you start working. Details are explained in below. 
+```shell
+lando start   #launch your local machine
+lando drush cst   #check if your local database is in sync with the configuraiton files. If it is different, drush cex or drush cim depending on your need. 
+git status    #check if there is any uncommited changes. If you see any, commit!
+git pull upstream dev   #pull down recent updates in GitHub Bise dev branch
+lando composer install #if there is any updates in php library in the upstream repo, this will do the job and update your local libraries including newly added Drupal modules.
+lando drush cim  # if you do drush cst before this and there is no change in config, you do not need to do this. 
+lando drush updatedb # update your local database structure, if that is needed. 
+land drush cr # recreate cache
+```
 
 #### Keep current configuration as files. [From here, the routine procedure] 
 
@@ -542,7 +554,7 @@ This command uses `composer`, a tool that keeps the version of your php modules 
 
 Be sure to run
 
-	 lando updatedb
+	 lando drush updatedb
 	 lando drush cr
 
 The first command updates your database (if update is required, you will be asked if you want to proceed with the updating - then say yes) and the second command rebuild the cache. 
