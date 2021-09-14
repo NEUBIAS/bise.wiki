@@ -27,7 +27,7 @@ Revised date: 20191010
   * [6 - Run BISE](#6---run-bise)
   * [7 - Import BISE configurations from files to the database](#7---import-bise-configurations-from-files-to-the-database)
 * [How to Develop](#how-to-develop-bise)
-<!--   * [GitHub Workflow](#github-workflow)-->
+  <!--   * [GitHub Workflow](#github-workflow)-->
    * [Overview of Development](#overview-of-the-development)
    * [Updating your local site (Routine procedure)](#updating-the-site-routine-procedure)
    * [Composer commands](#composer-commands)
@@ -244,46 +244,17 @@ when finished
 
 Most of the files you need for biii.eu should be now in your local machine, but the site is without actual contents. All valuable information is stored in a mysql database. We need to connect biii.eu to the database server run by lando.
 
-To provide database credentials, you need to create two files.
+To provide database credentials, you need to create a local-only file.
 
-- .env : this file should be at the root, listing environmental variables.
-- settings.local.php : uses the environment variables defined in `.env` and connects drupal to it's database.
-
-
-To provide database credentials, you need to have a setting file `settings.local.php` where you edit and add credentials to access database. This file is listed in `.gitignore` and not tracked by git because this file is for storing sensitive information that you do not want to expose it to the world, and also allows to have local settings that are different depending on each machine. For example, we need more tools for development but these tools are not required in the production site. These additional tools can be enabled in `settings.local.php`.  
+- settings.local.php : Environment variables are specified in this file. 
 
 
-#### env file
-
-Let's first create `.env`. In your root,
-```sh
-    wget -o .env https://gist.githubusercontent.com/miura/611200423c420f88e60a3e193aefd765/raw/edcde8577ef6dd81ff86195af40a3b1100fd340f/gistfile1.txt
-```
-The command above will create a dot file `.env` with required information for the webserver to access the database created by LANDO.
-
-We also provide another file `.env-template`. You can rename that file to `.env`
-
-If above file does not work, delete it and then in your root,
-
-```sh
-    touch .env
-    edit .env
-```
-
-and copy & paste below in `.env` file.
-
-	 MYSQL_DATABASE="drupal8"
-	 MYSQL_HOSTNAME="database"
-	 MYSQL_PASSWORD="drupal8"
-	 MYSQL_PORT="3306"
-	 MYSQL_USER="drupal8"
-
-This database credentials are not sensitive at all and also common to you all, if you set up the container using lando.
+To provide database credentials, the file `settings.local.php` is required and you need to add (or copy and paste from below) credentials to access database. This file is listed in `.gitignore` and not tracked by git because this file is for storing sensitive information that you do not want to expose it to the world, and also allows to have local settings that are different depending on each machine. For example, we need more tools for development but these tools are not required in the production site. These additional tools can be enabled in `settings.local.php`.  
 
 
 #### settings.local.php file
 
-Since we all are using lando, access credentials to database is actually the same. You can use the setting file off the shelf.
+Since we all are using lando, access credentials to database is actually the same for local-only installation. You can use the setting file off the shelf (in the production server, it's different and hidden).
 
 TO add `settings.local.php`, change your directory first
 ```sh
