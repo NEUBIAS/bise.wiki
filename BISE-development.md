@@ -4,9 +4,7 @@ Status: Draft
 
 Created date: 20180320 
 
-Updated date: 20191010 
-
-Revised date: 20191010
+Revised date: 20210914
 
 ***
 
@@ -200,7 +198,7 @@ Installation process takes several minutes. The figure below is showing about to
 
 ![](fig/composer-install.png)
 
-Afterwards, we will update it:
+Do not use the command below, as this may likely cause uncontrolled updates of modules, which will be out-of-sync with other people. If yo uknow what you are doing with this, you might be the administrator... so normally, do not do this. 
 
 ```sh
     lando composer update
@@ -249,7 +247,7 @@ To provide database credentials, you need to create a local-only file.
 - settings.local.php : Environment variables are specified in this file. 
 
 
-To provide database credentials, the file `settings.local.php` is required and you need to add (or copy and paste from below) credentials to access database. This file is listed in `.gitignore` and not tracked by git because this file is for storing sensitive information that you do not want to expose it to the world, and also allows to have local settings that are different depending on each machine. For example, we need more tools for development but these tools are not required in the production site. These additional tools can be enabled in `settings.local.php`.  
+To provide database credentials, the file `settings.local.php` is required and you need to add (or copy and paste from below) credentials to access database. This file is listed in `.gitignore` and not tracked by git because this file is for storing sensitive information that you do not want to expose it to the world, and also allows to have local settings that are different depending on each machine. For example, we need more tools for development but these tools are not required in the production site. These additional tools can be enabled in `settings.local.php`.   [Note: before September 2021, we used ".env" local file to store database credentials but this became obsolete. We now use only settings.local.php]
 
 
 #### settings.local.php file
@@ -834,7 +832,7 @@ The best practice for adding a custom module:
 
 - Custom module, `<mymodule>` for example, should be placed under `web/modules/custom/<mymodule>`.
 - Edit composer.json "require" `neubias/<mymodule> @dev` "repositories" added with a repo = local path to the module.
-- Composer update.
+- or instead of editing, use command `composer require drupal/<modulename>`. This will update the compser.json file. 
 - needs to be committed!
 
 Note that if the custom module does not have any dependency on modules other than drupal core, you do not need to add the requirement to the composer.json.
