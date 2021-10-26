@@ -158,11 +158,15 @@ Let's initiallize lando.
     lando init
 ```
 
-UI asks you the following:
-- From where should we get your app's codebase > chosse current working directory
-- recipe > choose 'drupal8'
-- webroot > type in 'web'
-- call this app > 'bisescratch'
+UI asks you the following so select as indicated under each:
+- From where should we get your app's codebase? 
+  - ...  "current working directory
+- recipe
+  - ... "drupal8"
+- webroot 
+  - type  'web'
+- call this app 
+  - type 'bisescratch'
 
 This is exactly same as the configuration in .lando.yml, and we do `lando init` just to log the location of this app in ~/.lando/ . So just to confirm that no changes have been made
 ```sh
@@ -198,11 +202,7 @@ Installation process takes several minutes. The figure below is showing about to
 
 ![](fig/composer-install.png)
 
-Do not use the command below, as this may likely cause uncontrolled updates of modules, which will be out-of-sync with other people. If yo uknow what you are doing with this, you might be the administrator... so normally, do not do this. 
-
-```sh
-    lando composer update
-```
+Do not use the command `lando composer update`, as this may likely cause uncontrolled updates of modules, which will be out-of-sync with other people. If you know what you are doing with this, you might be the administrator... 
 
 #### more
 
@@ -219,9 +219,9 @@ Do not use the command below, as this may likely cause uncontrolled updates of m
 
 
 
-#### useful commands (alternative)
+#### Logging into the appserver (optional)
 
-This is another way of doing `composer install`, which shows you also how to access the console of the container (the app server).
+`lando composer install` is a way to send command to the appserver. Instead, its also possible to use `composer` commands by logging into the console of the container (the app server).
 
     miura:bisefork miura$ lando ssh appserver
 
@@ -235,7 +235,7 @@ when finished
 
 -- now back in your console.
 
-`lando composer install` is a way to send command to the appserver. In the same way, you can also drush like `lando drush cache-clear`
+ In the same way, you can also drush within the appserver instead of adding lando as prefix like `lando drush cache-clear`
 
 
 ### 4 - Add local files manually
