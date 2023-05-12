@@ -2,7 +2,7 @@ Welcome to the biii wiki!
 
 
 
-Welcome to **BIII** - the open-source, **B**io **I**mage **I**informatics **I**ndex. A collective effort initiated by NeuBias.
+Welcome to **BIII** - the open-source, **B**io **I**mage **I**nformatics **I**ndex. A collective effort initiated by NeuBias.
 Note that BIII was for a time named BISE, we changed it back to make it coherent with the website domain name itself biii.eu.
 
 This wiki is the main source of documentation for **developers** and **contributors** working with the BIII - or related - projects. If this is your first time hearing about BIII, we recommend starting with the [Neubias website][website].
