@@ -14,7 +14,7 @@ Revised date: 20210914
 * [Setting Up Your Environment](#setting-up-a-development-environment)
   * [1 Installing Lando](#1---installing-lando)
   * [2 Getting the source codes](#2---getting-the-source-codes)
-     * [Forking the Bise repository](#forking-the-bise-repository)
+     * [Forking the BIII repository](#forking-the-bise-repository)
      * [Repository structure](#repository-structure)
      * [Cloning your Repository](#cloning-your-repository)
   * [3 Setting Up the Local Server](#3---setting-up-the-local-server)
@@ -22,8 +22,8 @@ Revised date: 20210914
      * [Installation of PHP modules using composer](#installation-of-php-modules-using-composer)
   * [4 - Add local files manually](#4---add-local-files-manually)
   * [5 - Import database](#5---import-database)
-  * [6 - Run BISE](#6---run-bise)
-  * [7 - Import BISE configurations from files to the database](#7---import-bise-configurations-from-files-to-the-database)
+  * [6 - Run BIII](#6---run-bise)
+  * [7 - Import BIII configurations from files to the database](#7---import-bise-configurations-from-files-to-the-database)
 * [How to Develop](#how-to-develop-bise)
   <!--   * [GitHub Workflow](#github-workflow)-->
    * [Overview of Development](#overview-of-the-development)
@@ -37,7 +37,7 @@ Revised date: 20210914
    * [Workflow 3: Configuring in General](#workflow-3-configuring-in-general)
     * [Workflow 4: pushing to Github and issuing a pull request](#workflow-4-pushing-to-github-and-issueing-a-pull-request)
 * [Development: Custom Modules](#development-custom-modules)
-* [Development: Custom Theme "Bise"](#development-custom-theme-bise)
+* [Development: Custom Theme "BIII"](#development-custom-theme-bise)
 * [Administration](#administration)
 * [Express manual](#express-manual)
 
@@ -64,9 +64,9 @@ Depending on the type of development, Please follow different instructions below
 
 For **content** development, please do them directly in the production site [www.biii.eu](www.biii.eu) using GUI. Additions and edits of contents are directly kept in the database. 
 
-For the other two types of development, the way to contributing to BISE is by using git. Git provides the structure for projects and allows us to track changes. This means that, you are encouraged to contribute! To do so, please read further to first setup and configure your local machine for development, and developments are first performed and tested locally. For experts, you could also jump directly to the [**express manual**](#express-manual) section.
+For the other two types of development, the way to contributing to BIII is by using git. Git provides the structure for projects and allows us to track changes. This means that, you are encouraged to contribute! To do so, please read further to first setup and configure your local machine for development, and developments are first performed and tested locally. For experts, you could also jump directly to the [**express manual**](#express-manual) section.
 
-By the end of this tutorial, you should be able to contribute to Bise and have your system configured to do so. You should see the this tutorial in 3 parts:
+By the end of this tutorial, you should be able to contribute to BIII and have your system configured to do so. You should see the this tutorial in 3 parts:
   - Installing all the systems necessary to develop locally;
   - Submitting your modifications; i.e. contributing!
   - Examples of contributions
@@ -104,11 +104,11 @@ For this tutorial, it is assumed that you already [have a GitHub account](https:
 
 Github is a online repository that has version control. This allows that many people contribute to the same project and work together while making sure that we can revert modifications. We are not going to cover all of Github here but just some basics.
 
-#### Forking the Bise repository
+#### Forking the BIII repository
 
 **The forking is only necessary if you are an external contributor.** Each repository is basically a folder containing all files of a certain project. You need to copy the source to your account. This is called `fork` and you just need to click on it!
 
-1. On GitHub, navigate to the [Bise repository](https://github.com/NeuBIAS/bise/).
+1. On GitHub, navigate to the [BIII repository](https://github.com/NeuBIAS/bise/).
 2. Click on `Fork`
 ![](images/to_fork.png)
 3. After this, you should have a copy off all source codes in your Github account!
@@ -187,7 +187,7 @@ At the bottom of the image below, several URLs are show in green. These are the 
 
 <http://bisescratch.lndo.site>
 
-At the moment, accessing this URL does not show anything. We need to install PHP modules by downloading them to have those files in your local BISE.
+At the moment, accessing this URL does not show anything. We need to install PHP modules by downloading them to have those files in your local BIII.
 
 
 #### Installation of PHP modules using composer
@@ -345,7 +345,7 @@ Don't forget to remove the copied database dump!
 
     rm backup-2018-03-18T02-16-15.mysql.gz
 
-### 6 - Run BISE
+### 6 - Run BIII
 
 Let's wrap everything up. The easiest way is to use `drush` via lando and rebuild the cache.
 
@@ -375,7 +375,7 @@ Please also confirm that nothing has been changed in terms of Git tracking.
 	nothing to commit, working tree clean
 ```
 
-### 7 - Import BISE configurations from files to the database
+### 7 - Import BIII configurations from files to the database
 
 After confirming that your local biii.eu is running, let's import configuration files. As the configuration of the web site imported from the production site is based on the `master` branch and lagged behind from the `dev` branch, it's always important to update the configuration to the latest `dev` state. All these configurations are stored as text files (.yml files) under `web/sites/config/sync/`. These configurations written in .yml files should be imported to the database, so that biii.eu becomes in `dev` state.
 
@@ -433,9 +433,9 @@ After this, rebuild the cache by
 Check your local site and see that it's working. 
 ​    
 
-## How to Develop BISE
+## How to Develop BIII
 
-There are two types of development: **codes** and **configurations** as it was explained in ["Overview of Development"](https://github.com/NeuBIAS/bise/wiki/BISE-development#outline-of-the-development) at the beginning of this document. We use Git and Github to track and share changes - so be sure to use `git` to record your changes. [Details are described in the **Github Workflow** document](https://github.com/NeuBIAS/bise/wiki/BISE-Github-Workflow).  
+There are two types of development: **codes** and **configurations** as it was explained in ["Overview of Development"](https://github.com/NeuBIAS/bise/wiki/BIII-development#outline-of-the-development) at the beginning of this document. We use Git and Github to track and share changes - so be sure to use `git` to record your changes. [Details are described in the **Github Workflow** document](https://github.com/NeuBIAS/bise/wiki/BIII-Github-Workflow).  
 
 Importantly, changes in the configuration you make is saved ONLY in the database, which cannot be shared with others easily. For this reason, these changes in the database must be exported to configuration files. These configuration files are then shared with others through Github. 
 
@@ -608,7 +608,7 @@ Composer is a general tool for PHP programming. The video in the following page 
 
 ### A MUST before doing anything
 
-Before start touching anything, you need to be up-to-date with others, please follow the previous section [Updating the Site ](https://github.com/NeuBIAS/bise/wiki/BISE-development#updating-the-site-routine-procedure). 
+Before start touching anything, you need to be up-to-date with others, please follow the previous section [Updating the Site ](https://github.com/NeuBIAS/bise/wiki/BIII-development#updating-the-site-routine-procedure). 
 
 ### Workflow 1: Installing new modules
 
