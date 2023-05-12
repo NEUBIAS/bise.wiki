@@ -1,5 +1,5 @@
 #  BIII and EDAM Bioimaging
-We deal with a wide variety of concepts and corresponding words in bioimage analysis. As BIII is intended to be a dictionary for bioimage analysis resources, use of terms and their definition should be shared within the community. Otherwise, we will likely to end up in many mis-understandings by each other, that lowers the usability of BISE itself. Occurence of such misunderstandings can be much higher in the interdiciplinary field where we use terms from computer science, biophysics, optics, machine regulations, biology and medicne.  
+We deal with a wide variety of concepts and corresponding words in bioimage analysis. As BIII is intended to be a dictionary for bioimage analysis resources, use of terms and their definition should be shared within the community. Otherwise, we will likely to end up in many mis-understandings by each other, that lowers the usability of BIII itself. Occurence of such misunderstandings can be much higher in the interdiciplinary field where we use terms from computer science, biophysics, optics, machine regulations, biology and medicne.  
 
 To avoid the confusion in the usage of terms, we rely on the systematic and controlled naming of concepts we used- ontology. 
 
@@ -47,4 +47,4 @@ In the 'database' subpart, you will find 'creds' that will give you the user, pa
 `dbBise2_dev = pymysql.connect(host='localhost', port=32769,  user='drupal8', passwd='drupal8', db='drupal8')`
 
 # Upstream process (update EDAM)
-Edam updating should be done in webprotege only. You can require an access from the link above. The additional keywords and biological terms suggested are regularly considered for synonyms or related terms , or main class, in Edam Bio Imaging. For rhis, this terms can be exported, or parsed with a list of software description having required them, by confirmed taggers role on BISE.
+Edam updating should be done in webprotege only. You can require an access from the link above. The additional keywords and biological terms suggested are regularly considered for synonyms or related terms , or main class, in Edam Bio Imaging. For rhis, this terms can be exported, or parsed with a list of software description having required them, by confirmed taggers role on BIII.
