@@ -13,7 +13,7 @@ This wiki is the main source of documentation for **developers** and **contribut
 | About BISE             | Project & Community              | Setup Guide          | Technical Documentation                  |
 |----------------------------|---------------------------------|-------------------------------|---------------------------|
 | [[/images/help.png]] | [[/images/users.png]] | [[/images/tools.png]] | [[/images/database.png]] |
-| [About BIII](BIII-overview) | [Project ROADMAP & Community](BIII-project-and-community-ROADMAP)       | [Setup Guide](Setting-up-BIII) | [Technical Documentation](BIII-development)|
+| [About BIII](BIII-overview) | [Project ROADMAP & Community](https://github.com/NEUBIAS/bise/wiki/BIII-project-and-community:-ROADMAP)       | [Setup Guide](Setting-up-BIII) | [Technical Documentation](BIII-development)|
 | Introducing BIII - what it does and why we created it | About the project, our community and how to contribute | A step-by-step guide to running BIII | Detailed technical documentation on BIII |
 
 ## Questions or need help?
