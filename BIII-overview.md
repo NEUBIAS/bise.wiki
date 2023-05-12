@@ -13,7 +13,7 @@ By sharing knowledge between different communities, we aim to help biologists to
 History:
 
 This work was initiated during meeting of image analysts, imaging software developers and users at the 2013 European Biological Image Analysis Symposium (EUBIAS2013). This first taggathon meeting built a first generation catalogue of image analysis and processing tools for the biological domain, the BioImage Informatics Index (www.biii.info). All the resources added in the catalogue were created by community submissions, and annotated using a combination of controlled vocabularies and free-text. The result was the first version of bioimage analysts' vocabulary for describing and annotating biological image analysis. Since its establishment, biii.info has evolved through a follow up taggathon meeting in 2014. 
-With the NeuBIAS action and its community, the platform has now evolved to BISE (http://biii.eu) with data models and basis allowing more evolutions. It is now ongoing curation efforts by NEUBIAS Taggers, and the edition of content is open by anyone registering to BISE.
+With the NeuBIAS action and its community, the platform has now evolved to BIII.eu (http://biii.eu) with data models and basis allowing more evolutions. It is now ongoing curation efforts by NEUBIAS Taggers, and the edition of content is open by anyone registering to BIII.
 
 How to use:
 
@@ -42,4 +42,4 @@ Term of use (license):
 
 This database BIII is made available under the Open Data Commons Attribution License (ODC-By) v1.0 .  https://opendatacommons.org/licenses/by/1.0/
 
-In summary, you are free to share , reuse and adapt BISE, as long as you credit BISE, NEUBIAS and its contributors. 
+In summary, you are free to share , reuse and adapt BIII, as long as you credit BIII, NEUBIAS and its contributors. 
