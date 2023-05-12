@@ -1,4 +1,4 @@
-Bise (biii.eu) was created under the auspices of NEUBIAS, the first European network of bio image analyst, but it aims to have to reach and to be contributed by a broader community in the field of bio image analysis. It aims to bridge the different actors of the community in a central place to refer tools and workflows used in bio image analysis.
+BIII (biii.eu) was created under the auspices of NEUBIAS, the first European network of bio image analyst, but it aims to have to reach and to be contributed by a broader community in the field of bio image analysis. It aims to bridge the different actors of the community in a central place to refer tools and workflows used in bio image analysis.
 www.neubias.org
 
 What is bio image analysis compared to bio image informatics? Bio image analysis is the part of bio image informatics, without the storage and querying aspects of bio image informatics.
@@ -12,3 +12,4 @@ Bio image analysis:
 “  This task of bioimage informatics [] what we refer to as ‘bioimage analysis’ [is to] enable [computers] to automatically distinguish between relevant and irrelevant image information and to recognize and model spatial or temporal patterns of interest that could confirm or refute the hypotheses underlying the given experiment through quantitative analysis. This task of bioimage informatics is what we refer to as ‘bioimage analysis’.”
 Meijering, E et al. Nature Biotechnology , 2016
 
+# ROADMAP for BIII
