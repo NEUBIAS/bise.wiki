@@ -14,7 +14,7 @@ Revised date: 20210914
 * [Setting Up Your Environment](#setting-up-a-development-environment)
   * [1 Installing Lando](#1---installing-lando)
   * [2 Getting the source codes](#2---getting-the-source-codes)
-     * [Forking the BIII repository](#forking-the-bise-repository)
+     * [Forking the BIII repository](#forking-the-biii-repository)
      * [Repository structure](#repository-structure)
      * [Cloning your Repository](#cloning-your-repository)
   * [3 Setting Up the Local Server](#3---setting-up-the-local-server)
@@ -22,8 +22,8 @@ Revised date: 20210914
      * [Installation of PHP modules using composer](#installation-of-php-modules-using-composer)
   * [4 - Add local files manually](#4---add-local-files-manually)
   * [5 - Import database](#5---import-database)
-  * [6 - Run BIII](#6---run-bise)
-  * [7 - Import BIII configurations from files to the database](#7---import-bise-configurations-from-files-to-the-database)
+  * [6 - Run BIII](#6---run-biii)
+  * [7 - Import BIII configurations from files to the database](#7---import-biii-configurations-from-files-to-the-database)
 * [How to Develop](#how-to-develop-bise)
   <!--   * [GitHub Workflow](#github-workflow)-->
    * [Overview of Development](#overview-of-the-development)
@@ -37,7 +37,7 @@ Revised date: 20210914
    * [Workflow 3: Configuring in General](#workflow-3-configuring-in-general)
     * [Workflow 4: pushing to Github and issuing a pull request](#workflow-4-pushing-to-github-and-issueing-a-pull-request)
 * [Development: Custom Modules](#development-custom-modules)
-* [Development: Custom Theme "BIII"](#development-custom-theme-bise)
+* [Development: Custom Theme "BISE"](#development-custom-theme-bise)
 * [Administration](#administration)
 * [Express manual](#express-manual)
 
