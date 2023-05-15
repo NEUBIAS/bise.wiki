@@ -13,3 +13,6 @@ Bio image analysis:
 Meijering, E et al. Nature Biotechnology , 2016
 
 # ROADMAP for BIII
+
+
+The planned technical milestones are available from [this list](https://github.com/NEUBIAS/bise/milestones?direction=asc&sort=due_date&state=open) , and the technical roadmap from the reported issus is [here](https://github.com/orgs/NEUBIAS/projects/1/views/1)
