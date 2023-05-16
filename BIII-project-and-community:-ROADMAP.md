@@ -15,4 +15,12 @@ Meijering, E et al. Nature Biotechnology , 2016
 # ROADMAP for BIII
 
 
-The planned technical milestones are available from [this list](https://github.com/NEUBIAS/bise/milestones?direction=asc&sort=due_date&state=open) , and the technical roadmap from the reported issus is [here](https://github.com/orgs/NEUBIAS/projects/1/views/1)
+The planned technical milestones are available from [this list](https://github.com/NEUBIAS/bise/milestones?direction=asc&sort=due_date&state=open) , and the technical roadmap from the reported issus is [here](https://github.com/orgs/NEUBIAS/projects/1/views/1), (an overview is provided below)
+
+- Getting different communities involved to feed BIII with their own needs: ideally we would like to host satellite events in biological symposium or events, and to support communities or projects that aims referencing sofwtare tools for their community.
+
+## [Milestones](https://github.com/NEUBIAS/bise/milestones?direction=asc&sort=due_date&state=open) screenshot 16/05/2023
+![image](https://github.com/NEUBIAS/bise/assets/19286219/55d3963b-00be-4787-88ac-705b73f5d471)
+
+## [Technical roadmap](https://github.com/orgs/NEUBIAS/projects/1/views/1) screenshot 16/05/2023
+![image](https://github.com/NEUBIAS/bise/assets/19286219/419354de-bc28-48a7-9efa-f095ce1c2f14)
